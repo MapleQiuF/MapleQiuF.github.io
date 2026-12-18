@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  
+  
+  <title>codex个人中转站 | Hexo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="搭建个人codex中转站为什么是Sub2API而不是其他 市面上的中转站方案主要三类： Cloudflare Workers反代（免费但只能转API Key，OAuth不行） One-API &#x2F; New API（功能全但配置复杂，得自己搞数据库）。Sub2API（专为OAuth订阅设计，开箱即用） Sub2API的核心优势是原生支持OAuth多账号管理 + 自动配额检测 + 账号宕机自动">
+<meta property="og:type" content="article">
+<meta property="og:title" content="codex个人中转站">
+<meta property="og:url" content="http://example.com/2026/12/18/%E4%B8%AD%E8%BD%AC%E7%AB%99%E6%90%AD%E5%BB%BA/index.html">
+<meta property="og:site_name" content="Hexo">
+<meta property="og:description" content="搭建个人codex中转站为什么是Sub2API而不是其他 市面上的中转站方案主要三类： Cloudflare Workers反代（免费但只能转API Key，OAuth不行） One-API &#x2F; New API（功能全但配置复杂，得自己搞数据库）。Sub2API（专为OAuth订阅设计，开箱即用） Sub2API的核心优势是原生支持OAuth多账号管理 + 自动配额检测 + 账号宕机自动">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-18T03:33:58.000Z">
+<meta property="article:modified_time" content="2026-12-18T03:40:35.013Z">
+<meta property="article:author" content="John Doe">
+<meta name="twitter:card" content="summary">
+  
+    <link rel="alternate" href="/atom.xml" title="Hexo" type="application/atom+xml">
+  
+  
+    <link rel="shortcut icon" href="/favicon.png">
+  
+  
+  
+<link rel="stylesheet" href="/css/style.css">
+
+  
+    
+<link rel="stylesheet" href="/fancybox/jquery.fancybox.min.css">
+
+  
+  
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fork-awesome@1.2.0/css/fork-awesome.min.css">
+
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+<body>
+  <div id="container">
+    <div id="wrap">
+      <header id="header">
+  <div id="banner"></div>
+  <div id="header-outer" class="outer">
+    <div id="header-title" class="inner">
+      <h1 id="logo-wrap">
+        <a href="/" id="logo">Hexo</a>
+      </h1>
+      
+    </div>
+    <div id="header-inner" class="inner">
+      <nav id="main-nav">
+        <a id="main-nav-toggle" class="nav-icon"><span class="fa fa-bars"></span></a>
+        
+          <a class="main-nav-link" href="/">Home</a>
+        
+          <a class="main-nav-link" href="/archives">Archives</a>
+        
+      </nav>
+      <nav id="sub-nav">
+        
+        
+          <a class="nav-icon" href="/atom.xml" title="RSS Feed"><span class="fa fa-rss"></span></a>
+        
+        <a class="nav-icon nav-search-btn" title="Search"><span class="fa fa-search"></span></a>
+      </nav>
+      <div id="search-form-wrap">
+        <form action="//google.com/search" method="get" accept-charset="UTF-8" class="search-form"><input type="search" name="q" class="search-form-input" placeholder="Search"><button type="submit" class="search-form-submit">&#xF002;</button><input type="hidden" name="sitesearch" value="http://example.com"></form>
+      </div>
+    </div>
+  </div>
+</header>
+
+      <div class="outer">
+        <section id="main"><article id="post-中转站搭建" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  <div class="article-meta">
+    <a href="/2026/12/18/%E4%B8%AD%E8%BD%AC%E7%AB%99%E6%90%AD%E5%BB%BA/" class="article-date">
+  <time class="dt-published" datetime="2026-12-18T03:33:58.000Z" itemprop="datePublished">2026-12-18</time>
+</a>
+    
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 class="p-name article-title" itemprop="headline name">
+      codex个人中转站
+    </h1>
+  
+
+      </header>
+    
+    <div class="e-content article-entry" itemprop="articleBody">
+      
+        <h1 id="搭建个人codex中转站"><a href="#搭建个人codex中转站" class="headerlink" title="搭建个人codex中转站"></a>搭建个人codex中转站</h1><p>为什么是Sub2API而不是其他 市面上的中转站方案主要三类： Cloudflare Workers反代（免费但只能转API Key，OAuth不行） One-API &#x2F; New API（功能全但配置复杂，得自己搞数据库）。Sub2API（专为OAuth订阅设计，开箱即用） Sub2API的核心优势是原生支持OAuth多账号管理 + 自动配额检测 + 账号宕机自动切换，正好击中”共享Team账号”这个场景。</p>
+<p>成本结构先理清，很多教程上来就让你买服务器，但其实要看你的场景： </p>
+<p>仅自用 → 用Cloudflare Workers，每天10万次请求免费够用，多人共享&#x2F;需要OAuth → 必须有服务器，最低配2C2G月付5美元起 </p>
+<p>域名 → 非必需，但没域名后面OAuth回调会很麻烦，建议直接上（<a target="_blank" rel="noopener" href="http://eu.org/">eu.org</a>免费域名就行）</p>
+<p>下面按”有服务器 + 需要OAuth”的完整路径走 </p>
+<p>Step 1: 服务器准备与SSH连接，拿到服务器后会给你SSH Key文件 + IP地址，</p>
+<p>把Key文件和IP一起扔给Cursor&#x2F;Claude： 帮我用这个SSH Key连接到[你的IP]，AI会直接帮你生成ssh命令并连接，省得自己折腾权限问题 </p>
+<p>Step 2: 一键部署Sub2API 连上服务器后，直接跑官方安装脚本：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">curl <span class="attr">-sSL</span> [raw.githubusercontent.com/Wei-Shaw/sub2a…](https://raw.githubusercontent.com/Wei-Shaw/sub2api/main/deploy/install.sh) | <span class="built_in">sudo</span> bash</span><br></pre></td></tr></table></figure>
+
+<p> 安装完会自动注册为系统服务，重启也不会挂，如果你有域名，继续让AI帮你： 帮我把Sub2API部署到 [yourdomain.com]，需要配置Nginx反代和SSL证书，同时把你的Cloudflare Global API Key + 邮箱一起发给AI，它会自动帮你搞定DNS解析和证书申请。</p>
+<p>Step 3: 绑定OpenAI OAuth账号（核心） 打开你的域名管理面板，进入”账号管理” → “添加OpenAI账号” → 选择OAuth 系统会生成一个授权链接，复制后在你本地浏览器打开（不是服务器上） 登录你的OpenAI账号完成授权，浏览器会跳转到 localhost:1455&#x2F;auth&#x2F;callback 这里90%的人会卡住——因为localhost是回调到你本地的，但Sub2API在服务器上。</p>
+<p><strong>解决方案</strong>：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">在本地终端建SSH隧道 ssh -L 1455:localhost:1455 -i [你的Key] root@[服务器IP] </span><br></pre></td></tr></table></figure>
+
+<p>然后用SwitchyOmega等工具把浏览器代理切到这个隧道，再打开授权链接，登录后回调就能被服务器接到了，授权成功后，面板会显示账号剩余配额，点”测试连接”确认能跑通 。</p>
+<p>Step 4: <strong>处理Cloudflare拦截（选做）</strong> ，测试时如果AI能调通但你本地调不通，大概率是Cloudflare把你的数据中心IP拉黑了，这时候需要住宅代理，暂时不做推荐。</p>
+<p>Step 5: 生成API Key分享给朋友，在Sub2API面板里创建新用户 → 生成API Key → 设置配额和有效期，把Key + Base URL（你的域名&#x2F;v1）打包发给朋友就行，推荐前端面板用Hermes Web UI，体验比原生OpenAI好。</p>
+<p>几个避坑提醒 服务器位置很重要 → 美国IP访问OpenAI最稳，亚太节点经常被限流。</p>
+<p>用Docker部署时别忘了持久化 → 数据挂载到 &#x2F;data 不然重启就没了。</p>
+<p>OAuth授权有效期 → Team账号一般30天要重新授权一次，到期前Sub2API会提醒，配额监控别关 → Sub2API能实时显示每个账号剩余量，快用完自动切下一个，整个流程跑通大概半小时，之后就可以把多个Team账号聚合在一个API Key下，再也不用手动切换了 Sub2API还支持Claude Code、Gemini CLI等其他订阅服务，都是同样的逻辑。</p>
+
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="http://example.com/2026/12/18/%E4%B8%AD%E8%BD%AC%E7%AB%99%E6%90%AD%E5%BB%BA/" data-id="cuidRkdhFqGV_svhvkPosCD9p" data-title="codex个人中转站" class="article-share-link"><span class="fa fa-share">Share</span></a>
+      
+      
+      
+    </footer>
+  </div>
+  
+    
+<nav id="article-nav">
+  
+    <a href="/2026/12/18/%E7%9F%A5%E8%AF%86%E8%92%B8%E9%A6%8F%E5%92%8C%E8%BF%81%E7%A7%BB%E5%AD%A6%E4%B9%A0/" id="article-nav-newer" class="article-nav-link-wrap">
+      <strong class="article-nav-caption">Newer</strong>
+      <div class="article-nav-title">
+        
+          知识蒸馏与迁移学习
+        
+      </div>
+    </a>
+  
+  
+    <a href="/2026/12/18/%E5%8C%85%E7%B4%A2%E5%BC%95/" id="article-nav-older" class="article-nav-link-wrap">
+      <strong class="article-nav-caption">Older</strong>
+      <div class="article-nav-title">python包索引</div>
+    </a>
+  
+</nav>
+
+  
+</article>
+
+
+</section>
+        
+          <aside id="sidebar">
+  
+    
+
+  
+    
+
+  
+    
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">Archives</h3>
+    <div class="widget">
+      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/12/">December 2026</a></li></ul>
+    </div>
+  </div>
+
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">Recent Posts</h3>
+    <div class="widget">
+      <ul>
+        
+          <li>
+            <a href="/2026/12/18/Deploy-Blog/">Deploy Blog</a>
+          </li>
+        
+          <li>
+            <a href="/2026/12/18/cloudflared_tunnel%E9%85%8D%E7%BD%AE/">Cloudflare Tunnel Deploy</a>
+          </li>
+        
+          <li>
+            <a href="/2026/12/18/clip%E6%89%80%E6%9C%89%E9%81%87%E5%88%B0%E7%9A%84%E9%97%AE%E9%A2%98/">CLIP Question</a>
+          </li>
+        
+          <li>
+            <a href="/2026/12/18/git%E6%93%8D%E4%BD%9C/">Git 完整操作流程指南</a>
+          </li>
+        
+          <li>
+            <a href="/2026/12/18/idea/">论文idea</a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+
+  
+</aside>
+        
+      </div>
+      <footer id="footer">
+  
+  <div class="outer">
+    <div id="footer-info" class="inner">
+      
+      &copy; 2026 John Doe<br>
+      Powered by <a href="https://hexo.io/" target="_blank">Hexo</a>
+    </div>
+  </div>
+</footer>
+
+    </div>
+    <nav id="mobile-nav">
+  
+    <a href="/" class="mobile-nav-link">Home</a>
+  
+    <a href="/archives" class="mobile-nav-link">Archives</a>
+  
+</nav>
+    
+
+
+<script src="/js/jquery-3.6.4.min.js"></script>
+
+
+
+  
+<script src="/fancybox/jquery.fancybox.min.js"></script>
+
+
+
+
+<script src="/js/script.js"></script>
+
+
+
+
+
+  </div>
+</body>
+</html>
