@@ -1020,9 +1020,9 @@
 <ul>
 <li>
 <p>一维还和上面一样：</p>
-<p>$$\begin{bmatrix}<br>
+<p>$\begin{bmatrix}<br>
 0&amp;1&amp;1\<br>
-\end{bmatrix}$$</p>
+\end{bmatrix}$</p>
 </li>
 <li>
 <p>二维：</p>
@@ -1035,35 +1035,41 @@
 </ul>
 <p>到多维之后你有时很难想象这是什么样子的，导致我们很难理解。</p>
 <p>这时我就想写一个怎么把，下面这种数组形式，改为上面矩阵形式。</p>
-<h2 id="多维数组–-矩阵形式">多维数组–&gt;矩阵形式</h2>
-<ol>
-<li>
-<p>把多维数组从最外的中括号变大，</p>
-<p>[[1, 2], [3, 4]]，最外面一层中括号变大得到$\begin{bmatrix}<br>
-\ [1, 2], [3, 4]\\<br>
-\end{bmatrix}$</p>
-<p>[[[1, 2], [3, 4]], [[4, 5], [6, 7]]]，最外面一层中括号变大得到$\begin{bmatrix}\<br>
-[[1, 2], [3, 4]], [[4, 5], [6, 7]]\\<br>
-\end{bmatrix}$</p>
-</li>
-<li>
-<p>对于二维数组已经只剩一层括号，就可以直接还原，一般矩阵我们按列存储，所以两个元素按列还原，并去掉中括号。$\begin{bmatrix}<br>
-1&amp;2\<br>
-3&amp;4\<br>
-\end{bmatrix}$</p>
-</li>
-<li>
-<p>而对于三维数组，最外层括号变大后里面还有嵌套二维数组，内部二维数组的外层中括号变大<img src="/2026/12/18/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0%E4%B8%AD%E6%80%8E%E4%B9%88%E6%8A%8A%E5%90%84%E7%A7%8D%E5%BD%A2%E5%BC%8F%E7%9A%84%E7%9F%A9%E9%98%B5%E5%8F%98%E6%88%90%E4%BC%A0%E7%BB%9F%E4%BD%A0%E8%AE%A4%E8%AF%86%E7%9A%84%E7%9F%A9%E9%98%B5/image-20250723104657056.png" alt="image-20250723104657056"></p>
-<p>继续把里面的元素按列重派，去掉中括号得到<img src="/2026/12/18/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0%E4%B8%AD%E6%80%8E%E4%B9%88%E6%8A%8A%E5%90%84%E7%A7%8D%E5%BD%A2%E5%BC%8F%E7%9A%84%E7%9F%A9%E9%98%B5%E5%8F%98%E6%88%90%E4%BC%A0%E7%BB%9F%E4%BD%A0%E8%AE%A4%E8%AF%86%E7%9A%84%E7%9F%A9%E9%98%B5/image-20250723104900155.png" alt="image-20250723104900155"></p>
-<p>然后其实最外层括号就可以不要了，三维就是里面这两个二维数组的叠加：$\begin{bmatrix}<br>
-1&amp;2\<br>
-3&amp;4\<br>
-\end{bmatrix}$$\begin{bmatrix}<br>
-5&amp;6\<br>
-7&amp;8\<br>
-\end{bmatrix}$</p>
-</li>
-</ol>
+<h2 id="多维数组-→-矩阵形式">多维数组 → 矩阵形式</h2>
+<p><strong>第 1 步：把最外层中括号分离开（内容先原样保留）</strong></p>
+<p>二维数组 <code>[[1, 2], [3, 4]]</code>：</p>
+<p>$$<br>
+\left[,<br>
+[1, 2],\ [3, 4]<br>
+,\right]<br>
+$$</p>
+<p>三维数组 <code>[[[1, 2], [3, 4]], [[4, 5], [6, 7]]]</code>：</p>
+<p>$$<br>
+\left[,<br>
+[[1, 2], [3, 4]],\ [[4, 5], [6, 7]]<br>
+,\right]<br>
+$$</p>
+<p><strong>第 2 步：二维按列还原</strong></p>
+<p>$$<br>
+\begin{bmatrix}<br>
+1 &amp; 2 \\<br>
+3 &amp; 4<br>
+\end{bmatrix}<br>
+$$</p>
+<p><strong>第 3 步：三维拆成两个二维矩阵</strong></p>
+<p>把内层二维数组的中括号也变大后，按列还原，得到两个矩阵：</p>
+<p>$$<br>
+\begin{bmatrix}<br>
+1 &amp; 2 \\<br>
+3 &amp; 4<br>
+\end{bmatrix}<br>
+\qquad<br>
+\begin{bmatrix}<br>
+4 &amp; 5 \\<br>
+6 &amp; 7<br>
+\end{bmatrix}<br>
+$$</p>
+<p>三维就是这两个二维矩阵的叠加，最外层括号可以省去。</p>
 
       
     </div>
