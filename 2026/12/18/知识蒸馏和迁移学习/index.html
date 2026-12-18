@@ -6,12 +6,12 @@
   
   <title>知识蒸馏与迁移学习 | Hexo</title>
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-  <meta name="description" content="知识蒸馏与迁移学习   方面 蒸馏（Knowledge Distillation） 迁移学习（Transfer Learning）    目标 用一个小模型（学生模型）模仿大模型（教师模型）的行为，以减小模型体积、加快推理速度。 利用已有模型在大数据集上学到的训练参数应用到新的模型，提高训练效率和精度。   知识来源 来自一个或多个教师模型的输出（概率分布、中间特征等）。 来自在预训练模型上训练好">
+  <meta name="description" content="知识蒸馏与迁移学习    方面 蒸馏（Knowledge Distillation） 迁移学习（Transfer Learning）     目标 用一个小模型（学生模型）模仿大模型（教师模型）的行为，以减小模型体积、加快推理速度。 利用已有模型在大数据集上学到的训练参数应用到新的模型，提高训练效率和精度。   知识来源 来自一个或多个教师模型的输出（概率分布、中间特征等）。 来自在预训练模型上训">
 <meta property="og:type" content="article">
 <meta property="og:title" content="知识蒸馏与迁移学习">
 <meta property="og:url" content="http://example.com/2026/12/18/%E7%9F%A5%E8%AF%86%E8%92%B8%E9%A6%8F%E5%92%8C%E8%BF%81%E7%A7%BB%E5%AD%A6%E4%B9%A0/index.html">
 <meta property="og:site_name" content="Hexo">
-<meta property="og:description" content="知识蒸馏与迁移学习   方面 蒸馏（Knowledge Distillation） 迁移学习（Transfer Learning）    目标 用一个小模型（学生模型）模仿大模型（教师模型）的行为，以减小模型体积、加快推理速度。 利用已有模型在大数据集上学到的训练参数应用到新的模型，提高训练效率和精度。   知识来源 来自一个或多个教师模型的输出（概率分布、中间特征等）。 来自在预训练模型上训练好">
+<meta property="og:description" content="知识蒸馏与迁移学习    方面 蒸馏（Knowledge Distillation） 迁移学习（Transfer Learning）     目标 用一个小模型（学生模型）模仿大模型（教师模型）的行为，以减小模型体积、加快推理速度。 利用已有模型在大数据集上学到的训练参数应用到新的模型，提高训练效率和精度。   知识来源 来自一个或多个教师模型的输出（概率分布、中间特征等）。 来自在预训练模型上训">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2026-12-18T03:33:58.000Z">
 <meta property="article:modified_time" content="2026-12-18T03:40:18.457Z">
@@ -95,7 +95,8 @@
     
     <div class="e-content article-entry" itemprop="articleBody">
       
-        <h1 id="知识蒸馏与迁移学习"><a href="#知识蒸馏与迁移学习" class="headerlink" title="知识蒸馏与迁移学习"></a>知识蒸馏与迁移学习</h1><table>
+        <h1>知识蒸馏与迁移学习</h1>
+<table>
 <thead>
 <tr>
 <th>方面</th>
@@ -103,7 +104,8 @@
 <th>迁移学习（Transfer Learning）</th>
 </tr>
 </thead>
-<tbody><tr>
+<tbody>
+<tr>
 <td><strong>目标</strong></td>
 <td>用一个小模型（学生模型）模仿大模型（教师模型）的行为，以减小模型体积、加快推理速度。</td>
 <td>利用已有模型在大数据集上学到的训练参数应用到新的模型，提高训练效率和精度。</td>
@@ -123,76 +125,95 @@
 <td>模型压缩、推理加速、部署到资源受限设备。</td>
 <td>小样本学习、CLIP预训练模型应用到的下游任务</td>
 </tr>
-</tbody></table>
-<h2 id="知识蒸馏"><a href="#知识蒸馏" class="headerlink" title="知识蒸馏"></a>知识蒸馏</h2><h3 id="工作原理"><a href="#工作原理" class="headerlink" title="工作原理"></a>工作原理</h3><ul>
+</tbody>
+</table>
+<h2 id="知识蒸馏">知识蒸馏</h2>
+<h3 id="工作原理">工作原理</h3>
+<ul>
 <li>有一个性能很强的<strong>教师模型</strong> TeacherTeacherTeacher，在大规模数据上训练好。</li>
 <li>训练一个较小的<strong>学生模型</strong> StudentStudentStudent，让它不仅学真实标签，还学教师模型的输出概率分布。</li>
 <li>核心公式（软标签损失）：</li>
 </ul>
-<p>$Ldistill&#x3D;α⋅LCE(ytrue,ystudent)+(1−α)⋅T2⋅LKL(pT,pS)$</p>
+<p>$Ldistill=α⋅LCE(ytrue,ystudent)+(1−α)⋅T2⋅LKL(pT,pS)$</p>
 <p>其中$T$是温度参数，控制软化概率分布。</p>
-<h3 id="简单类比"><a href="#简单类比" class="headerlink" title="简单类比"></a><strong>简单类比</strong></h3><ul>
+<h3 id="简单类比"><strong>简单类比</strong></h3>
+<ul>
 <li><strong>蒸馏</strong>像<strong>大厨教小厨做菜</strong>：小厨不一定理解全部食材来源（训练数据），但能模仿大厨的做法和味道（输出分布）。</li>
 </ul>
 <p><strong>在知识蒸馏中学生模型是单独训练的</strong>，但它的训练方式和普通监督学习有一些关键不同：</p>
 <hr>
-<h3 id="学生模型需要单独训练"><a href="#学生模型需要单独训练" class="headerlink" title="学生模型需要单独训练"></a>学生模型需要单独训练</h3><ul>
+<h3 id="学生模型需要单独训练">学生模型需要单独训练</h3>
+<ul>
 <li>学生模型的参数是从<strong>随机初始化</strong>或<strong>预训练权重</strong>开始的，不直接继承教师模型的参数。</li>
 <li>它不会和教师模型共享权重，只是<strong>参考教师模型的输出</strong>来更新自己。</li>
 <li>训练时，教师模型的参数是<strong>冻结的</strong>（不更新），学生模型是唯一被优化的网络。</li>
 </ul>
-<h4 id="训练过程"><a href="#训练过程" class="headerlink" title="训练过程"></a><strong>训练过程</strong></h4><p>以分类任务为例：</p>
+<h4 id="训练过程"><strong>训练过程</strong></h4>
+<p>以分类任务为例：</p>
 <ol>
-<li><p>输入数据同时送进<strong>教师模型</strong>和<strong>学生模型</strong>。</p>
+<li>
+<p>输入数据同时送进<strong>教师模型</strong>和<strong>学生模型</strong>。</p>
 </li>
-<li><p>教师模型输出“软标签”（Soft Targets），通常用温度 T&gt;1T &gt; 1T&gt;1 来平滑概率分布：</p>
-<p>$P_T &#x3D; \text{softmax}\left(\frac{z_{\text{teacher}}}{T}\right)$</p>
+<li>
+<p>教师模型输出“软标签”（Soft Targets），通常用温度 T&gt;1T &gt; 1T&gt;1 来平滑概率分布：</p>
+<p>$P_T = \text{softmax}\left(\frac{z_{\text{teacher}}}{T}\right)$</p>
 </li>
-<li><p>学生模型输出自己的预测概率分布：</p>
-<p>$P_S &#x3D; \text{softmax}\left(\frac{z_{\text{student}}}{T}\right)$</p>
+<li>
+<p>学生模型输出自己的预测概率分布：</p>
+<p>$P_S = \text{softmax}\left(\frac{z_{\text{student}}}{T}\right)$</p>
 </li>
-<li><p>损失由两部分组成：</p>
+<li>
+<p>损失由两部分组成：</p>
 <ul>
 <li><strong>硬标签损失</strong>：学生对真实标签的交叉熵 LCEL_{\text{CE}}LCE</li>
 <li><strong>蒸馏损失</strong>：学生对教师软标签的 KL 散度 LKLL_{\text{KL}}LKL</li>
 </ul>
 </li>
-<li><p>总损失：</p>
-<p>$L_{\text{total}} &#x3D; \alpha L_{\text{CE}} + (1-\alpha) T^2 L_{\text{KL}}(p_T, p_S)$</p>
+<li>
+<p>总损失：</p>
+<p>$L_{\text{total}} = \alpha L_{\text{CE}} + (1-\alpha) T^2 L_{\text{KL}}(p_T, p_S)$</p>
 </li>
-<li><p><strong>只更新学生模型的参数</strong>。</p>
+<li>
+<p><strong>只更新学生模型的参数</strong>。</p>
 </li>
 </ol>
 <hr>
-<h3 id="特殊情况"><a href="#特殊情况" class="headerlink" title="特殊情况"></a><strong>特殊情况</strong></h3><ul>
-<li><strong>联合训练（Online Distillation）</strong>：有些方法会让教师和学生在同一次训练中共同学习，但这属于扩展方法，经典蒸馏是“先有教师 —-&gt; 再训练学生”。</li>
+<h3 id="特殊情况"><strong>特殊情况</strong></h3>
+<ul>
+<li><strong>联合训练（Online Distillation）</strong>：有些方法会让教师和学生在同一次训练中共同学习，但这属于扩展方法，经典蒸馏是“先有教师 ----&gt; 再训练学生”。</li>
 <li><strong>自蒸馏（Self-Distillation）</strong>：教师和学生是同一个结构的模型，教师是早期训练的版本，学生是后期迭代版本。</li>
 </ul>
-<h2 id="迁移学习"><a href="#迁移学习" class="headerlink" title="迁移学习"></a>迁移学习</h2><h3 id="工作原理-1"><a href="#工作原理-1" class="headerlink" title="工作原理"></a>工作原理</h3><ul>
+<h2 id="迁移学习">迁移学习</h2>
+<h3 id="工作原理-2">工作原理</h3>
+<ul>
 <li>从一个在<strong>源任务</strong>上训练好的模型（比如 ImageNet 分类）出发。</li>
 <li>将它的参数迁移到<strong>目标任务</strong>（比如医疗图像分类）。</li>
-<li>常见做法：<ol>
+<li>常见做法：
+<ol>
 <li><strong>特征提取</strong>：冻结底层特征提取器，只训练最后几层。</li>
 <li><strong>微调（fine-tuning）</strong>：在目标数据上对整个模型或部分层做小学习率训练。</li>
 </ol>
 </li>
 </ul>
-<h3 id="简单类比-1"><a href="#简单类比-1" class="headerlink" title="简单类比"></a><strong>简单类比</strong></h3><ul>
+<h3 id="简单类比-2"><strong>简单类比</strong></h3>
+<ul>
 <li><strong>迁移学习</strong>像<strong>大厨去学做另一道菜</strong>：他保留了刀工、火候等技能（预训练权重），然后适应新食材和菜谱（目标任务）。</li>
 </ul>
-<h2 id="知识蒸馏和迁移学习可以相互结合"><a href="#知识蒸馏和迁移学习可以相互结合" class="headerlink" title="知识蒸馏和迁移学习可以相互结合"></a><strong>知识蒸馏和迁移学习可以相互结合</strong></h2><p>常见做法是：</p>
+<h2 id="知识蒸馏和迁移学习可以相互结合"><strong>知识蒸馏和迁移学习可以相互结合</strong></h2>
+<p>常见做法是：</p>
 <ol>
 <li>用迁移学习得到一个强大的教师模型。</li>
 <li>再用蒸馏训练一个小的学生模型，既享受迁移学习的泛化性，也获得推理速度。</li>
 </ol>
-<h2 id="CLIP"><a href="#CLIP" class="headerlink" title="CLIP"></a>CLIP</h2><p>核心目的：现在研究的CLIP预训练模型，应用到下游任务，用的就是迁移学习。CLIP主要就是通过预训练模型中学习到图片和文本的编码器的权重，就是将文本和图像如何编码成向量的同时，使他们向量之间的相似性越高，也就是很多论文中说的在特征空间中，使这两个模态的向量靠近。</p>
-<p>CLIP中定义向量间相似性公式是向量间的点乘：$S&#x3D;\alpha_{img}⋅\alpha_{txt}$</p>
+<h2 id="CLIP">CLIP</h2>
+<p>核心目的：现在研究的CLIP预训练模型，应用到下游任务，用的就是迁移学习。CLIP主要就是通过预训练模型中学习到图片和文本的编码器的权重，就是将文本和图像如何编码成向量的同时，使他们向量之间的相似性越高，也就是很多论文中说的在特征空间中，使这两个模态的向量靠近。</p>
+<p>CLIP中定义向量间相似性公式是向量间的点乘：$S=\alpha_{img}⋅\alpha_{txt}$</p>
 <p>注意下游任务的模型和CLIP模型可以不一样，CLIP有文本和图像编码器，下游任务可能就只有图片的编码器，如分类任务。这时下游任务模型的编码器可以直接替换成该编码器后冻结此部分，后面微调训练就直接训练除此部分的结构就行，大大减少训练资源。</p>
 
       
     </div>
     <footer class="article-footer">
-      <a data-url="http://example.com/2026/12/18/%E7%9F%A5%E8%AF%86%E8%92%B8%E9%A6%8F%E5%92%8C%E8%BF%81%E7%A7%BB%E5%AD%A6%E4%B9%A0/" data-id="cuidAgvj0zRdBzQm7xqqy80qM" data-title="知识蒸馏与迁移学习" class="article-share-link"><span class="fa fa-share">Share</span></a>
+      <a data-url="http://example.com/2026/12/18/%E7%9F%A5%E8%AF%86%E8%92%B8%E9%A6%8F%E5%92%8C%E8%BF%81%E7%A7%BB%E5%AD%A6%E4%B9%A0/" data-id="cuidKYtqCQpeCKJEg21_PwMMc" data-title="知识蒸馏与迁移学习" class="article-share-link"><span class="fa fa-share">Share</span></a>
       
       
       
@@ -202,20 +223,15 @@
     
 <nav id="article-nav">
   
-    <a href="/2026/12/18/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0%E4%B8%AD%E6%80%8E%E4%B9%88%E6%8A%8A%E5%90%84%E7%A7%8D%E5%BD%A2%E5%BC%8F%E7%9A%84%E7%9F%A9%E9%98%B5%E5%8F%98%E6%88%90%E4%BC%A0%E7%BB%9F%E4%BD%A0%E8%AE%A4%E8%AF%86%E7%9A%84%E7%9F%A9%E9%98%B5/" id="article-nav-newer" class="article-nav-link-wrap">
+    <a href="/2026/12/18/%E5%8C%85%E7%B4%A2%E5%BC%95/" id="article-nav-newer" class="article-nav-link-wrap">
       <strong class="article-nav-caption">Newer</strong>
       <div class="article-nav-title">
         
-          深度学习tensor
+          python包索引
         
       </div>
     </a>
   
-  
-    <a href="/2026/12/18/%E5%8C%85%E7%B4%A2%E5%BC%95/" id="article-nav-older" class="article-nav-link-wrap">
-      <strong class="article-nav-caption">Older</strong>
-      <div class="article-nav-title">python包索引</div>
-    </a>
   
 </nav>
 
@@ -256,19 +272,19 @@
           </li>
         
           <li>
-            <a href="/2026/12/18/idea/">论文idea</a>
-          </li>
-        
-          <li>
             <a href="/2026/12/18/clip%E6%89%80%E6%9C%89%E9%81%87%E5%88%B0%E7%9A%84%E9%97%AE%E9%A2%98/">CLIP Question</a>
           </li>
         
           <li>
-            <a href="/2026/12/18/scp/">SCP远程传输文件</a>
+            <a href="/2026/12/18/idea/">论文idea</a>
           </li>
         
           <li>
-            <a href="/2026/12/18/%E4%B8%AD%E8%BD%AC%E7%AB%99%E6%90%AD%E5%BB%BA/">codex个人中转站</a>
+            <a href="/2026/12/18/git%E6%93%8D%E4%BD%9C/">Git 完整操作流程指南</a>
+          </li>
+        
+          <li>
+            <a href="/2026/12/18/cloudflared_tunnel%E9%85%8D%E7%BD%AE/">Cloudflare Tunnel Deploy</a>
           </li>
         
       </ul>

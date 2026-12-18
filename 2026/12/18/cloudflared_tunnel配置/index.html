@@ -6,12 +6,12 @@
   
   <title>Cloudflare Tunnel Deploy | Hexo</title>
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-  <meta name="description" content="（亲测）Cloudflare Tunnel（cloudflared，CF）完整部署教程｜单隧道多服务方案的流程： 最近开发了一款网页，主要用于账号管理，但是只能在本地局域网跑。我想放到外网只要有网络的地方就能访问，想到一个最简单的方法：内网穿透（快速、低成本） 这个方案最适合测试，无需购买云 服务器 。它的原理是在我的电脑和公网之间建立一个安全的隧道。 使用 Cloudflare Tunnel优点">
+  <meta name="description" content="（亲测）Cloudflare Tunnel（cloudflared，CF）完整部署教程｜单隧道多服务 方案的流程： 最近开发了一款网页，主要用于账号管理，但是只能在本地局域网跑。我想放到外网只要有网络的地方就能访问，想到一个最简单的方法：内网穿透（快速、低成本） 这个方案最适合测试，无需购买云 服务器 。它的原理是在我的电脑和公网之间建立一个安全的隧道。 使用 Cloudflare Tunnel">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Cloudflare Tunnel Deploy">
 <meta property="og:url" content="http://example.com/2026/12/18/cloudflared_tunnel%E9%85%8D%E7%BD%AE/index.html">
 <meta property="og:site_name" content="Hexo">
-<meta property="og:description" content="（亲测）Cloudflare Tunnel（cloudflared，CF）完整部署教程｜单隧道多服务方案的流程： 最近开发了一款网页，主要用于账号管理，但是只能在本地局域网跑。我想放到外网只要有网络的地方就能访问，想到一个最简单的方法：内网穿透（快速、低成本） 这个方案最适合测试，无需购买云 服务器 。它的原理是在我的电脑和公网之间建立一个安全的隧道。 使用 Cloudflare Tunnel优点">
+<meta property="og:description" content="（亲测）Cloudflare Tunnel（cloudflared，CF）完整部署教程｜单隧道多服务 方案的流程： 最近开发了一款网页，主要用于账号管理，但是只能在本地局域网跑。我想放到外网只要有网络的地方就能访问，想到一个最简单的方法：内网穿透（快速、低成本） 这个方案最适合测试，无需购买云 服务器 。它的原理是在我的电脑和公网之间建立一个安全的隧道。 使用 Cloudflare Tunnel">
 <meta property="og:locale" content="en_US">
 <meta property="og:image" content="http://example.com/2026/12/18/cloudflared_tunnel%E9%85%8D%E7%BD%AE/9a49528dcd3244b3a73e36853e2ba7af.png">
 <meta property="og:image" content="http://example.com/2026/12/18/cloudflared_tunnel%E9%85%8D%E7%BD%AE/f07515d1c7b1498883171efe7cb55240.png">
@@ -121,35 +121,58 @@
     
     <div class="e-content article-entry" itemprop="articleBody">
       
-        <h1 id="（亲测）Cloudflare-Tunnel（cloudflared，CF）完整部署教程｜单隧道多服务"><a href="#（亲测）Cloudflare-Tunnel（cloudflared，CF）完整部署教程｜单隧道多服务" class="headerlink" title="（亲测）Cloudflare Tunnel（cloudflared，CF）完整部署教程｜单隧道多服务"></a>（亲测）Cloudflare Tunnel（cloudflared，CF）完整部署教程｜单隧道多服务</h1><p><strong>方案的流程：</strong></p>
+        <h1>（亲测）Cloudflare Tunnel（cloudflared，CF）完整部署教程｜单隧道多服务</h1>
+<p><strong>方案的流程：</strong></p>
 <p>最近开发了一款网页，主要用于账号管理，但是只能在本地局域网跑。我想放到外网只要有网络的地方就能访问，想到一个最简单的方法：内网穿透（快速、低成本）</p>
 <p>这个方案最适合测试，无需购买云 服务器 。它的原理是在我的电脑和公网之间建立一个安全的隧道。</p>
-<p>使用 Cloudflare Tunnel<br>优点：免费、自动提供 HTTPS、速度稳定、可绑定自己的域名。<br>缺点：需要拥有一个自己的域名。其实这个也很简单，买域名免费的也是一大把。</p>
+<p>使用 Cloudflare Tunnel<br>
+优点：免费、自动提供 HTTPS、速度稳定、可绑定自己的域名。<br>
+缺点：需要拥有一个自己的域名。其实这个也很简单，买域名免费的也是一大把。</p>
 <p>流程如下：</p>
 <p><strong>一、下载并安装cloudflared客户端，完整服务搭建</strong></p>
-<p><strong>1.1，官方下载地址</strong><br>Cloudflare官方 下载 页：<a target="_blank" rel="noopener" href="https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/downloads/">https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/downloads/</a><br>根据系统选择Windows amd64版本，下载exe（Executable）可执行文件。<br>文件下载名：cloudflared-windows-amd64.exe<br>下载好之后，建议重命名为 cloudflared.exe<br>然后建议统一复制存放在 D:\cloudflared\ 目录下<br><img src="/2026/12/18/cloudflared_tunnel%E9%85%8D%E7%BD%AE/9a49528dcd3244b3a73e36853e2ba7af.png" alt="在这里插入图片描述"></p>
+<p><strong>1.1，官方下载地址</strong><br>
+Cloudflare官方 下载 页：<a target="_blank" rel="noopener" href="https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/downloads/">https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/downloads/</a><br>
+根据系统选择Windows amd64版本，下载exe（Executable）可执行文件。<br>
+文件下载名：cloudflared-windows-amd64.exe<br>
+下载好之后，建议重命名为 cloudflared.exe<br>
+然后建议统一复制存放在 D:\cloudflared\ 目录下<br>
+<img src="/2026/12/18/cloudflared_tunnel%E9%85%8D%E7%BD%AE/9a49528dcd3244b3a73e36853e2ba7af.png" alt="在这里插入图片描述"></p>
 <p>注意：下载好的 .exe 执行文件不需要双击打开，统一后面在cmd命令窗口去安装配置。</p>
-<p><strong>1.2 添加域名到 Cloudflare（以 ABC.com 为例）</strong></p>
-<p>登录 Cloudflare 后点击“添加站点”<br>输入你的域名 ABC.com<br>选择免费套餐（Free）<br>Cloudflare 会提供两个 NS 服务器地址<br>前往域名的注册商（如 阿里云 、腾讯云、华为云等），修改 DNS 为上述 NS 地址，一定要注意不是修改DNS解析，是修改域名的 DNS 服务器，然后等待 DNS 生效（通常几分钟到几小时）。</p>
+<p><strong>1.2 添加域名到 Cloudflare（以 <a target="_blank" rel="noopener" href="http://ABC.com">ABC.com</a> 为例）</strong></p>
+<p>登录 Cloudflare 后点击“添加站点”<br>
+输入你的域名 <a target="_blank" rel="noopener" href="http://ABC.com">ABC.com</a><br>
+选择免费套餐（Free）<br>
+Cloudflare 会提供两个 NS 服务器地址<br>
+前往域名的注册商（如 阿里云 、腾讯云、华为云等），修改 DNS 为上述 NS 地址，一定要注意不是修改DNS解析，是修改域名的 DNS 服务器，然后等待 DNS 生效（通常几分钟到几小时）。</p>
 <p><img src="/2026/12/18/cloudflared_tunnel%E9%85%8D%E7%BD%AE/f07515d1c7b1498883171efe7cb55240.png" alt="在这里插入图片描述"></p>
 <p><img src="/2026/12/18/cloudflared_tunnel%E9%85%8D%E7%BD%AE/image-20261218102342586.png" alt="image-20261218102342586"></p>
 <p>然后点击新加的域名，下面会有两个cloudflare提供的NS 服务器地址：</p>
 <p><img src="/2026/12/18/cloudflared_tunnel%E9%85%8D%E7%BD%AE/image-20261218102428872.png" alt="image-20261218102428872"></p>
 <p>比如我的域名在阿里云，我就进入阿里云的域名管理：</p>
-<p>1，回到阿里云控制台，进入域名管理页面。<br>2，找到你的域名，点击右侧的 “管理” 或 “ DNS 管理”。<br>3，在左侧导航栏或页面顶部，找到 “DNS 修改” 或 “修改 DNS 服务器”。<br>4，选择 “自定义 DNS”，将原来的阿里云 DNS 地址（如 dns1.hichina.com）删除。<br>5，填入 Cloudflare 提供的两个 NS 地址：<br>wilson.ns.cloudflare.com<br>hattie.ns.cloudflare.com<br>6，点击 “确认” 或 “保存”。</p>
+<p>1，回到阿里云控制台，进入域名管理页面。<br>
+2，找到你的域名，点击右侧的 “管理” 或 “ DNS 管理”。<br>
+3，在左侧导航栏或页面顶部，找到 “DNS 修改” 或 “修改 DNS 服务器”。<br>
+4，选择 “自定义 DNS”，将原来的阿里云 DNS 地址（如 <a target="_blank" rel="noopener" href="http://dns1.hichina.com">dns1.hichina.com</a>）删除。<br>
+5，填入 Cloudflare 提供的两个 NS 地址：<br>
+<a target="_blank" rel="noopener" href="http://wilson.ns.cloudflare.com">wilson.ns.cloudflare.com</a><br>
+<a target="_blank" rel="noopener" href="http://hattie.ns.cloudflare.com">hattie.ns.cloudflare.com</a><br>
+6，点击 “确认” 或 “保存”。</p>
 <p><img src="/2026/12/18/cloudflared_tunnel%E9%85%8D%E7%BD%AE/d6f8f2ae2b0a44d59c6516bdec6f34d2.png" alt="在这里插入图片描述"></p>
 <p><img src="/2026/12/18/cloudflared_tunnel%E9%85%8D%E7%BD%AE/dfa824247ccc4a49a0685d3bdbb82bc7.png" alt="在这里插入图片描述"></p>
 <p><img src="/2026/12/18/cloudflared_tunnel%E9%85%8D%E7%BD%AE/44ebdb5f04ea4746a6c18bd6469f222e.png" alt="在这里插入图片描述"></p>
 <p>关键区别：这里改的是 DNS 服务器，不是在解析记录列表里添加 NS 记录。这个要特别注意。我一开始就没有注意到这个细节。</p>
-<p>或者eu.org，上面填好需要申请的域名，下面添加DNS服务器，来申请eu.org的域名</p>
+<p><a target="_blank" rel="noopener" href="http://xn--eu-lg5du80i.org">或者eu.org</a>，上面填好需要申请的域名，下面添加DNS服务器，来申请eu.org的域名</p>
 <p><img src="/2026/12/18/cloudflared_tunnel%E9%85%8D%E7%BD%AE/image-20261218102611016.png" alt="image-20261218102611016"></p>
 <p><strong>1.3，授权并且下载凭证文件</strong></p>
 <p>回到本地系统，在本地系统打开cmd命令窗口：</p>
 <p>进入D盘，找到我们前面新建的目录cloudflared</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">D:</span><br><span class="line"><span class="built_in">cd</span> D:\cloudflared</span><br><span class="line">cloudflared.exe login</span><br></pre></td></tr></table></figure>
-
 <p><img src="/2026/12/18/cloudflared_tunnel%E9%85%8D%E7%BD%AE/bcdc1b0feb7d4e978351a091acfda78b.png" alt="在这里插入图片描述"></p>
-<p>然后系统会自动打开浏览器并进入cloudflare域名管理页面。<br>浏览器会自动打开域名授权页面（因为我们前面已经完成了域名的添加保存和服务配置）。<br>点击你的域名 xxxx.com 并点击 Authorize （授权）<br>Cloudflare 会自动下载凭证文件cert.pem（默认是下载到用户目录）<br>例如：C:\Users\你的用户名\ .cloudflared</p>
+<p>然后系统会自动打开浏览器并进入cloudflare域名管理页面。<br>
+浏览器会自动打开域名授权页面（因为我们前面已经完成了域名的添加保存和服务配置）。<br>
+点击你的域名 <a target="_blank" rel="noopener" href="http://xxxx.com">xxxx.com</a> 并点击 Authorize （授权）<br>
+Cloudflare 会自动下载凭证文件cert.pem（默认是下载到用户目录）<br>
+例如：C:\Users\你的用户名\ .cloudflared</p>
 <p><img src="/2026/12/18/cloudflared_tunnel%E9%85%8D%E7%BD%AE/ee07e37ad77445a387b32ea702ae42a9.png" alt="在这里插入图片描述"></p>
 <p>点击 Authorize 授权，然后本地的文件夹就会自动下载凭证文件和</p>
 <p><img src="/2026/12/18/cloudflared_tunnel%E9%85%8D%E7%BD%AE/78cd9b4a121248c6ac00f87cb560904c.png" alt="在这里插入图片描述"></p>
@@ -157,126 +180,168 @@
 <p><img src="/2026/12/18/cloudflared_tunnel%E9%85%8D%E7%BD%AE/0a86f829c37643b6a19b1f7a70ecd112.png" alt="在这里插入图片描述"></p>
 <p>进入cert.pem的保存目录下，将它拷贝到我们 D:\cloudflared\ 目录下。</p>
 <p><strong>1.4，创建 Tunnel 隧道</strong></p>
-<p>创建一个Tunnel 隧道，命名为 mytunnel （这个你可以自己定义名字，后面要用）<br>在cmd命令行中继续执行：</p>
+<p>创建一个Tunnel 隧道，命名为 mytunnel （这个你可以自己定义名字，后面要用）<br>
+在cmd命令行中继续执行：</p>
 <p>cloudflared.exe tunnel create mytunnel</p>
 <p>注意：要在 D:\cloudflared\ 目录下执行命令</p>
 <p><img src="/2026/12/18/cloudflared_tunnel%E9%85%8D%E7%BD%AE/9aa73cdf3b694b21a07b74c3ea9d9036.png" alt="在这里插入图片描述"></p>
 <p>创建成功后，将生成一个 UUID 凭证文件（如：1c1c89e7-xxxx-yyyy-zzzz-abcdefghijkl.json）</p>
 <p>输出一条日志，提示 UUID，例如：</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">Created tunnel mytunnel with <span class="built_in">id</span>: 1c1c89e7-xxxx-yyyy-zzzz-abcdefghijkl</span><br></pre></td></tr></table></figure>
-
 <p>文件默认保存在目录：</p>
 <p>C:\Users\你的用户名\ .cloudflared\</p>
 <p><img src="/2026/12/18/cloudflared_tunnel%E9%85%8D%E7%BD%AE/9f030b29052c4531aebcd1a62fbfe943.png" alt="在这里插入图片描述"></p>
 <p>拷贝该文件到 D:\cloudflared\ 目录下，不要去重新命名，</p>
 <p>⚠️ 重要提醒：不要手动重命名这个UUID. json 凭证文件，改名会直接导致隧道鉴权失败，无法连接云端。反正我就是遇到无法连接。不过有一些强制HTTP2之后也可以。因人而异吧。</p>
-<p>⚠️ 如果提示 “tunnel already exists”，<br>可以使用已有 tunnel（跳过此步），或 删除 tunnel 后重新创建，当然要知道自己的tunnel名字，才方便删除：</p>
+<p>⚠️ 如果提示 “tunnel already exists”，<br>
+可以使用已有 tunnel（跳过此步），或 删除 tunnel 后重新创建，当然要知道自己的tunnel名字，才方便删除：</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">cloudflared.exe tunnel delete mytunnel</span><br></pre></td></tr></table></figure>
-
 <p><strong>1.5，创建配置文件 config.yml</strong></p>
 <p>依旧在我们的 D:\cloudflared\ 目录下新建一个文件 config.yml，然后用记事本打开：</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 替换为你的隧道UUID</span></span><br><span class="line">tunnel: <span class="string">&quot;你的隧道UUID&quot;</span></span><br><span class="line"><span class="comment"># 完整填写UUID.json路径，不要手动改名</span></span><br><span class="line">credentials-file: <span class="string">&quot;D:\cloudflared\一般默认就是UUID.json&quot;</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 流量转发规则</span></span><br><span class="line">ingress:</span><br><span class="line">  - hostname: abc.xxx.com</span><br><span class="line">    service: http://127.0.0.1:5000</span><br><span class="line">  <span class="comment"># 兜底规则必须放在最后，不可删除</span></span><br><span class="line">  - service: http_status:404</span><br></pre></td></tr></table></figure>
-
 <p>说明：</p>
-<p>tunnel: 对应你的隧道UUID<br>credentials-file: 必须是你保存凭证文件的路径（和 cloudflared.exe 同级）<br>hostname: 你在 Cloudflare 上设置的子域名或者根域名<br>service: 你本地服务的地址（根据实际情况修改），端口也是，根据需求调整即可</p>
+<p>tunnel: 对应你的隧道UUID<br>
+credentials-file: 必须是你保存凭证文件的路径（和 cloudflared.exe 同级）<br>
+hostname: 你在 Cloudflare 上设置的子域名或者根域名<br>
+service: 你本地服务的地址（根据实际情况修改），端口也是，根据需求调整即可</p>
 <p>创建好之后，我们可以对配置语法进行一个校验，避免格式写错无法启动：</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">cloudflared tunnel ingress validate</span><br></pre></td></tr></table></figure>
-
 <p>或者写清楚详细路径检测：</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">cloudflared tunnel <span class="attr">--config</span> D:\cloudflared\config.yml ingress validate</span><br></pre></td></tr></table></figure>
-
 <p>输出 <strong>Validation passed</strong> 代表配置无误。</p>
 <p><strong>1.6，将域名与隧道绑定</strong></p>
-<p>将域名（ABC.xxx.com）与 Cloudflare Tunnel 隧道（mytunnel）绑定起来。</p>
-<p>简单来说，它会在 Cloudflare 的 DNS 记录中自动创建一条 CNAME 记录，将 ABC.xxx.com 指向你的隧道在 Cloudflare 网络中的入口地址。这样一来，当用户访问 ABC.xxx.com 时，请求就能通过隧道安全地到达你本地的服务。</p>
+<p>将域名（<a target="_blank" rel="noopener" href="http://ABC.xxx.com">ABC.xxx.com</a>）与 Cloudflare Tunnel 隧道（mytunnel）绑定起来。</p>
+<p>简单来说，它会在 Cloudflare 的 DNS 记录中自动创建一条 CNAME 记录，将 <a target="_blank" rel="noopener" href="http://ABC.xxx.com">ABC.xxx.com</a> 指向你的隧道在 Cloudflare 网络中的入口地址。这样一来，当用户访问 <a target="_blank" rel="noopener" href="http://ABC.xxx.com">ABC.xxx.com</a> 时，请求就能通过隧道安全地到达你本地的服务。</p>
 <p>执行命令：</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">cloudflared tunnel route dns mytunnel ABC.xxx.com</span><br></pre></td></tr></table></figure>
-
-<p>备注：这里面的 <strong>mytunnel</strong> 是你自己命名的隧道名字，<strong>ABC.xxx.com</strong> 是你的域名</p>
+<p>备注：这里面的 <strong>mytunnel</strong> 是你自己命名的隧道名字，<strong><a target="_blank" rel="noopener" href="http://ABC.xxx.com">ABC.xxx.com</a></strong> 是你的域名</p>
 <p>输出 <strong>Added CNAME</strong> 即绑定成功，CF后台自动生成隧道CNAME解析，默认开启CDN代理，并且会自动启用CF的 CDN 的边缘节点，缓存你网站上的静态资源，比如图片、CSS 文件和 JS 文件，方便全球访问，</p>
-<p>备注说明—–CDN代理优势：<br>1，全球加速<br>2，<strong>源 IP 隐藏</strong>（核心安全）：当 CDN 代理开启后，别人在世界任何地方 Ping 你的域名 ABC.xxx.com，得到的都是 Cloudflare 的 IP 地址，而非你家里或云服务器的真实 IP。这能极大降低被恶意攻击的风险。<br>3，<strong>免费 SSL 证书</strong>：Cloudflare 会自动为你的域名申请并续签 HTTPS 证书，用户访问时将显示“安全锁”标识。<br>4，安全防护：Cloudflare 会在流量到达你的服务器前，自动拦截常见的恶意攻击（如 DDoS 攻击、SQL 注入等）。<br>所以，任何人通过 Cloudflare 访问你的服务，路径是：<br><strong>用户 → Cloudflare CDN 边缘节点（缓存+安检） → Cloudflare Tunnel（加密通道） → 你本地电脑的 Flask 服务</strong><br>这样既安全又高效。</p>
-<p>注意，如果绑定域名的时候提示这个，说明已经有一条记录，可以手动删除，也可以强制覆盖<br><img src="/2026/12/18/cloudflared_tunnel%E9%85%8D%E7%BD%AE/4b1772b89e094c458ee4b96475c8dd42.png" alt="在这里插入图片描述"><br>强制覆盖已有记录：如果 ABC.xxx.com 已有 DNS 记录，命令会失败。你可以添加 –overwrite-dns 或 -f 参数来强制覆盖</p>
+<p>备注说明-----CDN代理优势：<br>
+1，全球加速<br>
+2，<strong>源 IP 隐藏</strong>（核心安全）：当 CDN 代理开启后，别人在世界任何地方 Ping 你的域名 <a target="_blank" rel="noopener" href="http://ABC.xxx.com">ABC.xxx.com</a>，得到的都是 Cloudflare 的 IP 地址，而非你家里或云服务器的真实 IP。这能极大降低被恶意攻击的风险。<br>
+3，<strong>免费 SSL 证书</strong>：Cloudflare 会自动为你的域名申请并续签 HTTPS 证书，用户访问时将显示“安全锁”标识。<br>
+4，安全防护：Cloudflare 会在流量到达你的服务器前，自动拦截常见的恶意攻击（如 DDoS 攻击、SQL 注入等）。<br>
+所以，任何人通过 Cloudflare 访问你的服务，路径是：<br>
+<strong>用户 → Cloudflare CDN 边缘节点（缓存+安检） → Cloudflare Tunnel（加密通道） → 你本地电脑的 Flask 服务</strong><br>
+这样既安全又高效。</p>
+<p>注意，如果绑定域名的时候提示这个，说明已经有一条记录，可以手动删除，也可以强制覆盖<br>
+<img src="/2026/12/18/cloudflared_tunnel%E9%85%8D%E7%BD%AE/4b1772b89e094c458ee4b96475c8dd42.png" alt="在这里插入图片描述"><br>
+强制覆盖已有记录：如果 <a target="_blank" rel="noopener" href="http://ABC.xxx.com">ABC.xxx.com</a> 已有 DNS 记录，命令会失败。你可以添加 --overwrite-dns 或 -f 参数来强制覆盖</p>
 <p>也就是可以命令后面添加 <strong>-f</strong></p>
 <p>执行命令：</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">cloudflared tunnel route dns mytunnel ABC.xxx.com <span class="attr">-f</span></span><br></pre></td></tr></table></figure>
-
 <p><strong>1.7，启动隧道、网络协议排错（QUIC UDP被拦截）</strong></p>
 <p>国内运营商、局域网防火墙大概率拦截UDP 7844端口，默认QUIC协议会反复重连报错，日志持续打印context canceled，需要强制切换 HTTP2 协议启动。</p>
 <p>前台测试启动（调试用）</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">cloudflared tunnel <span class="attr">--protocol</span> http2 <span class="attr">--config</span> <span class="string">&quot;D:\cloudflared\config.yml&quot;</span> run mytunnel</span><br></pre></td></tr></table></figure>
-
-<p>此时浏览器访问<a href="https://ABC.xxx.com，就可以实现公网访问本机127.0.0.1:5000服务，自动带HTTPS安全绿锁。">https://ABC.xxx.com，就可以实现公网访问本机127.0.0.1:5000服务，自动带HTTPS安全绿锁。</a></p>
-<p>常见报错：“Failed to get tunnel”<br>触发原因：一般是手动修改了UUID.json凭证文件名，或者配置文件内的凭证路径填写错误，导致云端鉴权不通过。<br>解决办法：<br>删除旧的cert.pem、改名后的凭证文件，<br>重新执行 <strong>cloudflared tunnel login</strong> 授权，重建隧道凭证<br>配置文件严格指向 UUID.json 完整路径，不再手动修改文件名，保留原名即可</p>
+<p>此时浏览器访问<a target="_blank" rel="noopener" href="https://ABC.xxx.com">https://ABC.xxx.com</a>，就可以实现公网访问本机127.0.0.1:5000服务，自动带HTTPS安全绿锁。</p>
+<p>常见报错：“Failed to get tunnel”<br>
+触发原因：一般是手动修改了UUID.json凭证文件名，或者配置文件内的凭证路径填写错误，导致云端鉴权不通过。<br>
+解决办法：<br>
+删除旧的cert.pem、改名后的凭证文件，<br>
+重新执行 <strong>cloudflared tunnel login</strong> 授权，重建隧道凭证<br>
+配置文件严格指向 UUID.json 完整路径，不再手动修改文件名，保留原名即可</p>
 <p><strong>二，单隧道同时发布多个本地Web服务</strong></p>
 <p>2.1，不用新建多条隧道，同一隧道可以关联多个域名，通过 config.yml 中的 ingress 规则，将不同域名指向本地不同的服务端口。</p>
 <p>修改config.yml 中的 ingress 规则：</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 替换为你的隧道UUID</span></span><br><span class="line">tunnel: <span class="string">&quot;你的隧道UUID&quot;</span></span><br><span class="line"><span class="comment"># 完整填写UUID.json路径，不要手动改名</span></span><br><span class="line">credentials-file: <span class="string">&quot;D:\cloudflared\一般默认就是UUID.json&quot;</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 流量转发规则，规则按顺序从上到下匹配，将特定域名指向特定本地端口</span></span><br><span class="line">ingress:</span><br><span class="line">  - hostname: abc.xxx.com</span><br><span class="line">    service: http://127.0.0.1:5000</span><br><span class="line">  - hostname: api.xxx.com</span><br><span class="line">    service: http://localhost:3000</span><br><span class="line">  - hostname: blog.xxx.com</span><br><span class="line">    service: http://localhost:8080</span><br><span class="line">  <span class="comment"># 最后必须有一个“兜底”规则，处理未匹配的请求</span></span><br><span class="line">  - service: http_status:404</span><br></pre></td></tr></table></figure>
-
-<p>2.2，为每个域名添加 DNS 记录，<br>要让互联网知道这些域名指向我的隧道，我需要为每个域名在 Cloudflare 的 DNS 中添加一条 CNAME 记录。<br>每个新增子域名执行一次绑定命令：</p>
+<p>2.2，为每个域名添加 DNS 记录，<br>
+要让互联网知道这些域名指向我的隧道，我需要为每个域名在 Cloudflare 的 DNS 中添加一条 CNAME 记录。<br>
+每个新增子域名执行一次绑定命令：</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">cloudflared tunnel route dns mytunnel api.xxx.com</span><br><span class="line">cloudflared tunnel route dns mytunnel blog.xxx.com</span><br></pre></td></tr></table></figure>
-
-<p>2.3，还可以基于路径路由（同一域名，不同路径）通过 config.yml 中的 ingress 规则，将不同路径路由指向本地不同的服务端口。<br>也就是只用一个域名（如 abc.xxx.com），通过 URL 路径区分不同服务：<br>abc.xxx.com → 本地服务 0（5000 端口）<br>abc.xxx.com&#x2F;account → 本地服务 A（5050 端口）<br>abc.xxx.com&#x2F;api → 本地服务 B（3000 端口）</p>
+<p>2.3，还可以基于路径路由（同一域名，不同路径）通过 config.yml 中的 ingress 规则，将不同路径路由指向本地不同的服务端口。<br>
+也就是只用一个域名（如 <a target="_blank" rel="noopener" href="http://abc.xxx.com">abc.xxx.com</a>），通过 URL 路径区分不同服务：<br>
+<a target="_blank" rel="noopener" href="http://abc.xxx.com">abc.xxx.com</a> → 本地服务 0（5000 端口）<br>
+<a target="_blank" rel="noopener" href="http://abc.xxx.com/account">abc.xxx.com/account</a> → 本地服务 A（5050 端口）<br>
+<a target="_blank" rel="noopener" href="http://abc.xxx.com/api">abc.xxx.com/api</a> → 本地服务 B（3000 端口）</p>
 <p>修改config.yml 中的 ingress 规则：</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 替换为你的隧道UUID</span></span><br><span class="line">tunnel: <span class="string">&quot;你的隧道UUID&quot;</span></span><br><span class="line"><span class="comment"># 完整填写UUID.json路径，不要手动改名</span></span><br><span class="line">credentials-file: <span class="string">&quot;D:\cloudflared\一般默认就是UUID.json&quot;</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 流量转发规则，规则按顺序从上到下匹配，将特定域名指向特定本地端口</span></span><br><span class="line">ingress:</span><br><span class="line">  - hostname: abc.xxx.com</span><br><span class="line">    service: http://localhost:5000</span><br><span class="line">  - hostname: abc.xxx.com</span><br><span class="line">    path: /account/* </span><br><span class="line">    service: http://localhost:5050</span><br><span class="line">  - hostname: abc.xxx.com</span><br><span class="line">    path: /api/*</span><br><span class="line">    service: http://localhost:3000</span><br><span class="line">  - service: http_status:404</span><br></pre></td></tr></table></figure>
-
-<p>2.4，验证并启动服务<br>修改 config.yml 后，建议先验证配置是否正确：</p>
+<p>2.4，验证并启动服务<br>
+修改 config.yml 后，建议先验证配置是否正确：</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">cloudflared tunnel <span class="attr">--config</span> D:\cloudflared\config.yml ingress validate</span><br></pre></td></tr></table></figure>
-
 <p>验证通过后，重启隧道使配置生效：</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">cloudflared tunnel <span class="attr">--config</span> D:\cloudflared\config.yml run</span><br></pre></td></tr></table></figure>
-
 <p><strong>三，将CF安装为 Windows 系统服务，可以实现自启动，不用每次手动打开</strong></p>
 <p>因为前台cmd命令启动，只能作为临时调试，关闭窗口隧道就会断开。最好是安装为Windows系统服务，后台静默运行，电脑重启自动重连。</p>
 <p>3.1，这就需要给程序一个官方的“后台管家”，让它们能开机自启，也能通过标准命令随时启动、停止或重启</p>
-<p>以管理员身份打开命令提示符cmd<br>进入 cloudflared 所在目录<br>安装服务</p>
+<p>以管理员身份打开命令提示符cmd<br>
+进入 cloudflared 所在目录<br>
+安装服务</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">cloudflared service install</span><br></pre></td></tr></table></figure>
-
 <p><img src="/2026/12/18/cloudflared_tunnel%E9%85%8D%E7%BD%AE/5f61b637476d4fbbad751ada59a91eb1.png" alt="在这里插入图片描述"></p>
-<p>记住服务名称：Cloudflared<br>（可能不同的电脑名称不一致，这个名称决定了后面的执行操作）</p>
+<p>记住服务名称：Cloudflared<br>
+（可能不同的电脑名称不一致，这个名称决定了后面的执行操作）</p>
 <p>3.2，验证安装：按 Win + R，输入 services.msc 打开服务列表，找到 Cloudflared 服务。它的“启动类型”应为“自动”，表示会开机自启。</p>
 <p><img src="/2026/12/18/cloudflared_tunnel%E9%85%8D%E7%BD%AE/61ce78e971e340c583cc061a3474f285.png" alt="在这里插入图片描述"></p>
-<p>注意：服务默认会使用 %USERPROFILE%.cloudflared\config.yml 作为配置文件。如果你的 config.yml 在其他位置（如 D:\cloudflared\），可以手动编辑服务对应的注册表项来修改路径，而且还有一个很重要的步骤，就是我们需要在服务启动时使用 –protocol http2 和 –config 参数，所以我们必须修改现有服务的注册表</p>
+<p>注意：服务默认会使用 %USERPROFILE%.cloudflared\config.yml 作为配置文件。如果你的 config.yml 在其他位置（如 D:\cloudflared\），可以手动编辑服务对应的注册表项来修改路径，而且还有一个很重要的步骤，就是我们需要在服务启动时使用 --protocol http2 和 --config 参数，所以我们必须修改现有服务的注册表</p>
 <p>3.3，打开注册表编辑器（regedit），找到 HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\Cloudflared</p>
 <p><img src="/2026/12/18/cloudflared_tunnel%E9%85%8D%E7%BD%AE/15d8b0d4173f4987a36a259f1bc56e58.png" alt="在这里插入图片描述"></p>
-<p>修改 ImagePath 为：“D:\cloudflared\cloudflared.exe” tunnel –config “D:\cloudflared\config.yml” –protocol http2 run mytunnel<br><img src="/2026/12/18/cloudflared_tunnel%E9%85%8D%E7%BD%AE/810a41b1886b489fb72687a558386815.png" alt="在这里插入图片描述"></p>
-<p>3.4，修改好之后，我们需要重启服务一次，使其生效。<br>重启服务 <strong>net stop Cloudflared</strong> 然后 <strong>net start Cloudflared</strong></p>
+<p>修改 ImagePath 为：“D:\cloudflared\cloudflared.exe” tunnel --config “D:\cloudflared\config.yml” --protocol http2 run mytunnel<br>
+<img src="/2026/12/18/cloudflared_tunnel%E9%85%8D%E7%BD%AE/810a41b1886b489fb72687a558386815.png" alt="在这里插入图片描述"></p>
+<p>3.4，修改好之后，我们需要重启服务一次，使其生效。<br>
+重启服务 <strong>net stop Cloudflared</strong> 然后 <strong>net start Cloudflared</strong></p>
 <p>然后再去打开相关网页服务，就可以正常访问了！</p>
 <p><strong>备注说明：</strong></p>
 <p><strong>管理 Cloudflared 服务</strong></p>
-<p>安装为服务后，可通过以下命令管理：<br>启动服务 <strong>net start Cloudflared</strong><br>停止服务 <strong>net stop Cloudflared</strong><br>查看状态 <strong>sc query Cloudflared</strong><br>重启服务 <strong>net stop Cloudflared</strong> 然后 <strong>net start Cloudflared</strong><br>卸载服务 <strong>Cloudflared service uninstall</strong><br>强制结束 cloudflared.exe 进程 <strong>taskkill &#x2F;f &#x2F;im cloudflared.exe</strong></p>
-<p>有时候停止服务，可能会遇到卡死，就需要强制结束进程<br>通过命令查看状态 <strong>sc query Cloudflared</strong></p>
+<p>安装为服务后，可通过以下命令管理：<br>
+启动服务 <strong>net start Cloudflared</strong><br>
+停止服务 <strong>net stop Cloudflared</strong><br>
+查看状态 <strong>sc query Cloudflared</strong><br>
+重启服务 <strong>net stop Cloudflared</strong> 然后 <strong>net start Cloudflared</strong><br>
+卸载服务 <strong>Cloudflared service uninstall</strong><br>
+强制结束 cloudflared.exe 进程 <strong>taskkill /f /im cloudflared.exe</strong></p>
+<p>有时候停止服务，可能会遇到卡死，就需要强制结束进程<br>
+通过命令查看状态 <strong>sc query Cloudflared</strong></p>
 <p><img src="/2026/12/18/cloudflared_tunnel%E9%85%8D%E7%BD%AE/d48d36114c0b493fad274f4485fc3040.png" alt="在这里插入图片描述"></p>
-<p>备注：重点查看 STATE 字段。<br>如果状态是<br>START_PENDING<br>（正在启动中，但卡住了。等待 1~2 分钟，如果还是这样，需要强制处理）<br>STOP_PENDING<br>（正在停止中，卡住了。同样需要强制处理）<br>RUNNING<br>（正在运行，那就不需要再启动）<br>STOPPED<br>（已停止，可以正常启动）</p>
-<p><img src="/2026/12/18/cloudflared_tunnel%E9%85%8D%E7%BD%AE/8180ab24e1944a7fa414bceb1d317ae5.png" alt="**加粗样式**"></p>
-<p>备注说明：<br>如果想要保留服务运行日志信息，我们需要配置，因为 cloudflared 默认不保存日志到文件，所以要持久化日志，需在启动服务时添加参数（参数要添加到现有服务的注册表里面）<br>和上面添加一样，我们可以将这个参数添加到 “D:\Cloudflared\bin\cloudflared.exe” 信息后面，注意要在前后参数之间添加一个空格，</p>
+<p>备注：重点查看 STATE 字段。<br>
+如果状态是<br>
+START_PENDING<br>
+（正在启动中，但卡住了。等待 1~2 分钟，如果还是这样，需要强制处理）<br>
+STOP_PENDING<br>
+（正在停止中，卡住了。同样需要强制处理）<br>
+RUNNING<br>
+（正在运行，那就不需要再启动）<br>
+STOPPED<br>
+（已停止，可以正常启动）</p>
+<p><img src="/2026/12/18/cloudflared_tunnel%E9%85%8D%E7%BD%AE/8180ab24e1944a7fa414bceb1d317ae5.png" alt="加粗样式"></p>
+<p>备注说明：<br>
+如果想要保留服务运行日志信息，我们需要配置，因为 cloudflared 默认不保存日志到文件，所以要持久化日志，需在启动服务时添加参数（参数要添加到现有服务的注册表里面）<br>
+和上面添加一样，我们可以将这个参数添加到 “D:\Cloudflared\bin\cloudflared.exe” 信息后面，注意要在前后参数之间添加一个空格，</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">--logfile D:\Cloudflared\cloudflared.log <span class="attr">--loglevel</span> info</span><br></pre></td></tr></table></figure>
-
 <p>添加之后如下：</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="string">&quot;D:\Cloudflared\bin\cloudflared.exe&quot;</span> <span class="attr">--logfile</span> D:\Cloudflared\cloudflared.log <span class="attr">--loglevel</span> info tunnel <span class="attr">--config</span> <span class="string">&quot;D:\cloudflared\config.yml&quot;</span> <span class="attr">--protocol</span> http2 run mytunnel</span><br></pre></td></tr></table></figure>
-
 <p>点击“确定”，然后重启 Cloudflared 服务使修改生效。</p>
 <p>之后，日志会写入目录 D:\Cloudflared\cloudflared.log 文件，方便排查问题。</p>
 <p><img src="/2026/12/18/cloudflared_tunnel%E9%85%8D%E7%BD%AE/34e8432e06f1425a9966a9da17cda1c6.png" alt="在这里插入图片描述"></p>
-<p>备注说明：<br>如果你还想要将本地的网页服务，也能自动运行，也可以。<br>考虑到在 Windows 系统中，要让 Celery、Flask、Redis 这些程序脱离 CMD 窗口、后台常驻运行，核心是将它们注册为Windows 系统服务（Service）—— 这是 Windows 官方的后台运行方案，开机自启、关闭 CMD 不影响，还能通过服务管理器管理。</p>
-<p>这就需要用到 <strong>NSSM（Non-Sucking Service Manager）</strong><br>NSSM是 Windows 系统下 最易用的服务注册工具，能把任意可执行程序注册为系统服务<br>下载地址：<a target="_blank" rel="noopener" href="https://nssm.cc/download%EF%BC%88%E9%80%89%E6%8B%A9%E5%AF%B9%E5%BA%94%E7%B3%BB%E7%BB%9F%E7%89%88%E6%9C%AC%EF%BC%8C%E6%AF%94%E5%A6%82nssm-2.24.zip%EF%BC%89">https://nssm.cc/download（选择对应系统版本，比如nssm-2.24.zip）</a><br>下载好之后解压到固定目录，比如 <strong>C:\nssm</strong>（解压后重命名为nssm，方便命令调用）<br>记住nssm.exe的路径：<br>C:\nssm\win64\nssm.exe（这个是64 位系统）<br>C:\nssm\win32\nssm.exe（这个是32 位系统）</p>
+<p>备注说明：<br>
+如果你还想要将本地的网页服务，也能自动运行，也可以。<br>
+考虑到在 Windows 系统中，要让 Celery、Flask、Redis 这些程序脱离 CMD 窗口、后台常驻运行，核心是将它们注册为Windows 系统服务（Service）—— 这是 Windows 官方的后台运行方案，开机自启、关闭 CMD 不影响，还能通过服务管理器管理。</p>
+<p>这就需要用到 <strong>NSSM（Non-Sucking Service Manager）</strong><br>
+NSSM是 Windows 系统下 最易用的服务注册工具，能把任意可执行程序注册为系统服务<br>
+下载地址：<a target="_blank" rel="noopener" href="https://nssm.cc/download%EF%BC%88%E9%80%89%E6%8B%A9%E5%AF%B9%E5%BA%94%E7%B3%BB%E7%BB%9F%E7%89%88%E6%9C%AC%EF%BC%8C%E6%AF%94%E5%A6%82nssm-2.24.zip%EF%BC%89">https://nssm.cc/download（选择对应系统版本，比如nssm-2.24.zip）</a><br>
+下载好之后解压到固定目录，比如 <strong>C:\nssm</strong>（解压后重命名为nssm，方便命令调用）<br>
+记住nssm.exe的路径：<br>
+C:\nssm\win64\nssm.exe（这个是64 位系统）<br>
+C:\nssm\win32\nssm.exe（这个是32 位系统）</p>
 <p><img src="/2026/12/18/cloudflared_tunnel%E9%85%8D%E7%BD%AE/4328c3120c484615bfa2ee259597012a.png" alt="在这里插入图片描述"></p>
 <p>以管理员身份打开命令提示符cmd，比如我的系统是64位的，所以我直接用命令打开NSSM</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">C:\nssm\win64\nssm install FlaskAccountService</span><br></pre></td></tr></table></figure>
-
 <p><img src="/2026/12/18/cloudflared_tunnel%E9%85%8D%E7%BD%AE/d6c76b9e45e4481e886afe38369c0659.png" alt="在这里插入图片描述"></p>
-<p>在弹出的 NSSM service installer GUI 窗口中配置：<br>Path：你的代码解释器路径（比如我是python写的代码，就是 C:\Python311\python.exe）<br>Startup directory：代码.py 所在目录（如 D:\myproject）<br>Arguments：代码.py （代码完整名字，包括后缀扩展名）</p>
+<p>在弹出的 NSSM service installer GUI 窗口中配置：<br>
+Path：你的代码解释器路径（比如我是python写的代码，就是 C:\Python311\python.exe）<br>
+Startup directory：<a target="_blank" rel="noopener" href="http://xn--mnq551h.py">代码.py</a> 所在目录（如 D:\myproject）<br>
+Arguments：<a target="_blank" rel="noopener" href="http://xn--mnq551h.py">代码.py</a> （代码完整名字，包括后缀扩展名）</p>
 <p>Service name：服务的名字（这个可以自定义，方便记忆查看）</p>
 <p>然后我们点击 Install service 安装服务，cmd命令窗口会弹出一个 successfully 提示，表示服务安装成功了。</p>
 <p><img src="/2026/12/18/cloudflared_tunnel%E9%85%8D%E7%BD%AE/a5915dae416b4061ac8d23174a4139c0.png" alt="在这里插入图片描述"></p>
 <p>然后我们可以通过命令启动，也可以进入服务窗口去手动启动，并且可以将服务开启成自动，这样我们本地的网页服务也可以自动运行了。</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">C:\nssm\win64\nssm start 你自己设定的服务名称</span><br></pre></td></tr></table></figure>
-
 <p><strong>恭喜你，至此基本上一条完整的CF隧道就搭建好了，直接可以实现内网穿透，将本地服务和互联网连接起来！</strong></p>
 
       
     </div>
     <footer class="article-footer">
-      <a data-url="http://example.com/2026/12/18/cloudflared_tunnel%E9%85%8D%E7%BD%AE/" data-id="cuiddKQqV30BIxXsPdT9wT8Nn" data-title="Cloudflare Tunnel Deploy" class="article-share-link"><span class="fa fa-share">Share</span></a>
+      <a data-url="http://example.com/2026/12/18/cloudflared_tunnel%E9%85%8D%E7%BD%AE/" data-id="cuidU5vNSzFWQlc00INSEglfF" data-title="Cloudflare Tunnel Deploy" class="article-share-link"><span class="fa fa-share">Share</span></a>
       
       
       
@@ -286,19 +351,19 @@
     
 <nav id="article-nav">
   
-    <a href="/2026/12/18/%E4%B8%AD%E8%BD%AC%E7%AB%99%E6%90%AD%E5%BB%BA/" id="article-nav-newer" class="article-nav-link-wrap">
+    <a href="/2026/12/18/git%E6%93%8D%E4%BD%9C/" id="article-nav-newer" class="article-nav-link-wrap">
       <strong class="article-nav-caption">Newer</strong>
       <div class="article-nav-title">
         
-          codex个人中转站
+          Git 完整操作流程指南
         
       </div>
     </a>
   
   
-    <a href="/2026/12/18/git%E6%93%8D%E4%BD%9C/" id="article-nav-older" class="article-nav-link-wrap">
+    <a href="/2026/12/18/%E4%B8%AD%E8%BD%AC%E7%AB%99%E6%90%AD%E5%BB%BA/" id="article-nav-older" class="article-nav-link-wrap">
       <strong class="article-nav-caption">Older</strong>
-      <div class="article-nav-title">Git 完整操作流程指南</div>
+      <div class="article-nav-title">codex个人中转站</div>
     </a>
   
 </nav>
@@ -340,19 +405,19 @@
           </li>
         
           <li>
-            <a href="/2026/12/18/idea/">论文idea</a>
-          </li>
-        
-          <li>
             <a href="/2026/12/18/clip%E6%89%80%E6%9C%89%E9%81%87%E5%88%B0%E7%9A%84%E9%97%AE%E9%A2%98/">CLIP Question</a>
           </li>
         
           <li>
-            <a href="/2026/12/18/scp/">SCP远程传输文件</a>
+            <a href="/2026/12/18/idea/">论文idea</a>
           </li>
         
           <li>
-            <a href="/2026/12/18/%E4%B8%AD%E8%BD%AC%E7%AB%99%E6%90%AD%E5%BB%BA/">codex个人中转站</a>
+            <a href="/2026/12/18/git%E6%93%8D%E4%BD%9C/">Git 完整操作流程指南</a>
+          </li>
+        
+          <li>
+            <a href="/2026/12/18/cloudflared_tunnel%E9%85%8D%E7%BD%AE/">Cloudflare Tunnel Deploy</a>
           </li>
         
       </ul>
