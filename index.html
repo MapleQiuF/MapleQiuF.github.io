@@ -71,10 +71,10 @@
       <div class="outer">
         <section id="main">
   
-    <article id="post-测试文章" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+    <article id="post-idea" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
   <div class="article-meta">
-    <a href="/2026/12/18/%E6%B5%8B%E8%AF%95%E6%96%87%E7%AB%A0/" class="article-date">
-  <time class="dt-published" datetime="2026-12-18T07:01:56.000Z" itemprop="datePublished">2026-12-18</time>
+    <a href="/2026/12/18/idea/" class="article-date">
+  <time class="dt-published" datetime="2026-12-18T03:33:58.000Z" itemprop="datePublished">2026-12-18</time>
 </a>
     
   </div>
@@ -85,7 +85,7 @@
         
   
     <h1 itemprop="name">
-      <a class="p-name article-title" href="/2026/12/18/%E6%B5%8B%E8%AF%95%E6%96%87%E7%AB%A0/">测试文章~</a>
+      <a class="p-name article-title" href="/2026/12/18/idea/">论文idea</a>
     </h1>
   
 
@@ -93,11 +93,14 @@
     
     <div class="e-content article-entry" itemprop="articleBody">
       
-        
+        <h2 id="MedCLIP-SAMv2"><a href="#MedCLIP-SAMv2" class="headerlink" title="MedCLIP-SAMv2:"></a>MedCLIP-SAMv2:</h2><p><img src="/2026/12/18/idea/image-20251022145411077.png" alt="image-20251022145411077"></p>
+<h2 id="TextSAM-EUS"><a href="#TextSAM-EUS" class="headerlink" title="TextSAM-EUS"></a>TextSAM-EUS</h2><p><img src="/2026/12/18/idea/image-20251022145454836.png" alt="image-20251022145454836"></p>
+<h2 id="EVF-SAM"><a href="#EVF-SAM" class="headerlink" title="EVF-SAM"></a>EVF-SAM</h2><p><img src="/2026/12/18/idea/image-20251022145556272.png" alt="image-20251022145556272"></p>
+
       
     </div>
     <footer class="article-footer">
-      <a data-url="http://example.com/2026/12/18/%E6%B5%8B%E8%AF%95%E6%96%87%E7%AB%A0/" data-id="cuid7EwutBEnr_pHWwdCJOHs_" data-title="测试文章~" class="article-share-link"><span class="fa fa-share">Share</span></a>
+      <a data-url="http://example.com/2026/12/18/idea/" data-id="cuidspbYeGem5qtGkihyWC5q1" data-title="论文idea" class="article-share-link"><span class="fa fa-share">Share</span></a>
       
       
       
@@ -138,7 +141,111 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="http://example.com/2026/12/18/clip%E6%89%80%E6%9C%89%E9%81%87%E5%88%B0%E7%9A%84%E9%97%AE%E9%A2%98/" data-id="cuidYRBJHWAS2GWSjbfRqqi7J" data-title="CLIP Question" class="article-share-link"><span class="fa fa-share">Share</span></a>
+      <a data-url="http://example.com/2026/12/18/clip%E6%89%80%E6%9C%89%E9%81%87%E5%88%B0%E7%9A%84%E9%97%AE%E9%A2%98/" data-id="cuid-a33xhy3hek9xdcE6XjPu" data-title="CLIP Question" class="article-share-link"><span class="fa fa-share">Share</span></a>
+      
+      
+      
+    </footer>
+  </div>
+  
+</article>
+
+
+
+  
+    <article id="post-scp" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  <div class="article-meta">
+    <a href="/2026/12/18/scp/" class="article-date">
+  <time class="dt-published" datetime="2026-12-18T03:33:58.000Z" itemprop="datePublished">2026-12-18</time>
+</a>
+    
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 itemprop="name">
+      <a class="p-name article-title" href="/2026/12/18/scp/">SCP远程传输文件</a>
+    </h1>
+  
+
+      </header>
+    
+    <div class="e-content article-entry" itemprop="articleBody">
+      
+        <h2 id="通过ssh远程传输文件：SCP"><a href="#通过ssh远程传输文件：SCP" class="headerlink" title="通过ssh远程传输文件：SCP"></a>通过ssh远程传输文件：SCP</h2><p>scp是通过ssh连接，复制文件或文件夹到远程地址</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">scp <span class="attr">-P</span> 3028 <span class="attr">-r</span> /data/weights/swin/ mingfanqiu@222.204.17.63:/data/weights/swin</span><br></pre></td></tr></table></figure>
+
+<p>-P 端口号：指定远程主机ssh连接的端口</p>
+<p>-r ：传输的是目录文件</p>
+<p>&#x2F;data&#x2F;weights&#x2F;swin&#x2F; 本地需要传输的文件或目录</p>
+<p>用户名@远程主机IP:path，path是需要放入远程主机的什么位置</p>
+
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="http://example.com/2026/12/18/scp/" data-id="cuid5cI3FUsHoz-TiA8QWtLSV" data-title="SCP远程传输文件" class="article-share-link"><span class="fa fa-share">Share</span></a>
+      
+      
+      
+    </footer>
+  </div>
+  
+</article>
+
+
+
+  
+    <article id="post-中转站搭建" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  <div class="article-meta">
+    <a href="/2026/12/18/%E4%B8%AD%E8%BD%AC%E7%AB%99%E6%90%AD%E5%BB%BA/" class="article-date">
+  <time class="dt-published" datetime="2026-12-18T03:33:58.000Z" itemprop="datePublished">2026-12-18</time>
+</a>
+    
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 itemprop="name">
+      <a class="p-name article-title" href="/2026/12/18/%E4%B8%AD%E8%BD%AC%E7%AB%99%E6%90%AD%E5%BB%BA/">codex个人中转站</a>
+    </h1>
+  
+
+      </header>
+    
+    <div class="e-content article-entry" itemprop="articleBody">
+      
+        <h1 id="搭建个人codex中转站"><a href="#搭建个人codex中转站" class="headerlink" title="搭建个人codex中转站"></a>搭建个人codex中转站</h1><p>为什么是Sub2API而不是其他 市面上的中转站方案主要三类： Cloudflare Workers反代（免费但只能转API Key，OAuth不行） One-API &#x2F; New API（功能全但配置复杂，得自己搞数据库）。Sub2API（专为OAuth订阅设计，开箱即用） Sub2API的核心优势是原生支持OAuth多账号管理 + 自动配额检测 + 账号宕机自动切换，正好击中”共享Team账号”这个场景。</p>
+<p>成本结构先理清，很多教程上来就让你买服务器，但其实要看你的场景： </p>
+<p>仅自用 → 用Cloudflare Workers，每天10万次请求免费够用，多人共享&#x2F;需要OAuth → 必须有服务器，最低配2C2G月付5美元起 </p>
+<p>域名 → 非必需，但没域名后面OAuth回调会很麻烦，建议直接上（<a target="_blank" rel="noopener" href="http://eu.org/">eu.org</a>免费域名就行）</p>
+<p>下面按”有服务器 + 需要OAuth”的完整路径走 </p>
+<p>Step 1: 服务器准备与SSH连接，拿到服务器后会给你SSH Key文件 + IP地址，</p>
+<p>把Key文件和IP一起扔给Cursor&#x2F;Claude： 帮我用这个SSH Key连接到[你的IP]，AI会直接帮你生成ssh命令并连接，省得自己折腾权限问题 </p>
+<p>Step 2: 一键部署Sub2API 连上服务器后，直接跑官方安装脚本：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">curl <span class="attr">-sSL</span> [raw.githubusercontent.com/Wei-Shaw/sub2a…](https://raw.githubusercontent.com/Wei-Shaw/sub2api/main/deploy/install.sh) | <span class="built_in">sudo</span> bash</span><br></pre></td></tr></table></figure>
+
+<p> 安装完会自动注册为系统服务，重启也不会挂，如果你有域名，继续让AI帮你： 帮我把Sub2API部署到 [yourdomain.com]，需要配置Nginx反代和SSL证书，同时把你的Cloudflare Global API Key + 邮箱一起发给AI，它会自动帮你搞定DNS解析和证书申请。</p>
+<p>Step 3: 绑定OpenAI OAuth账号（核心） 打开你的域名管理面板，进入”账号管理” → “添加OpenAI账号” → 选择OAuth 系统会生成一个授权链接，复制后在你本地浏览器打开（不是服务器上） 登录你的OpenAI账号完成授权，浏览器会跳转到 localhost:1455&#x2F;auth&#x2F;callback 这里90%的人会卡住——因为localhost是回调到你本地的，但Sub2API在服务器上。</p>
+<p><strong>解决方案</strong>：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">在本地终端建SSH隧道 ssh -L 1455:localhost:1455 -i [你的Key] root@[服务器IP] </span><br></pre></td></tr></table></figure>
+
+<p>然后用SwitchyOmega等工具把浏览器代理切到这个隧道，再打开授权链接，登录后回调就能被服务器接到了，授权成功后，面板会显示账号剩余配额，点”测试连接”确认能跑通 。</p>
+<p>Step 4: <strong>处理Cloudflare拦截（选做）</strong> ，测试时如果AI能调通但你本地调不通，大概率是Cloudflare把你的数据中心IP拉黑了，这时候需要住宅代理，暂时不做推荐。</p>
+<p>Step 5: 生成API Key分享给朋友，在Sub2API面板里创建新用户 → 生成API Key → 设置配额和有效期，把Key + Base URL（你的域名&#x2F;v1）打包发给朋友就行，推荐前端面板用Hermes Web UI，体验比原生OpenAI好。</p>
+<p>几个避坑提醒 服务器位置很重要 → 美国IP访问OpenAI最稳，亚太节点经常被限流。</p>
+<p>用Docker部署时别忘了持久化 → 数据挂载到 &#x2F;data 不然重启就没了。</p>
+<p>OAuth授权有效期 → Team账号一般30天要重新授权一次，到期前Sub2API会提醒，配额监控别关 → Sub2API能实时显示每个账号剩余量，快用完自动切下一个，整个流程跑通大概半小时，之后就可以把多个Team账号聚合在一个API Key下，再也不用手动切换了 Sub2API还支持Claude Code、Gemini CLI等其他订阅服务，都是同样的逻辑。</p>
+
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="http://example.com/2026/12/18/%E4%B8%AD%E8%BD%AC%E7%AB%99%E6%90%AD%E5%BB%BA/" data-id="cuidu0wmJuQepPW749vAGrPLx" data-title="codex个人中转站" class="article-share-link"><span class="fa fa-share">Share</span></a>
       
       
       
@@ -327,7 +434,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="http://example.com/2026/12/18/cloudflared_tunnel%E9%85%8D%E7%BD%AE/" data-id="cuidwZNqEybhSJmy2GUSE2jXz" data-title="Cloudflare Tunnel Deploy" class="article-share-link"><span class="fa fa-share">Share</span></a>
+      <a data-url="http://example.com/2026/12/18/cloudflared_tunnel%E9%85%8D%E7%BD%AE/" data-id="cuiddKQqV30BIxXsPdT9wT8Nn" data-title="Cloudflare Tunnel Deploy" class="article-share-link"><span class="fa fa-share">Share</span></a>
       
       
       
@@ -544,7 +651,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="http://example.com/2026/12/18/git%E6%93%8D%E4%BD%9C/" data-id="cuidiNEDYz7nDI1WliLJqBQEu" data-title="Git 完整操作流程指南" class="article-share-link"><span class="fa fa-share">Share</span></a>
+      <a data-url="http://example.com/2026/12/18/git%E6%93%8D%E4%BD%9C/" data-id="cuid2N36OxgaAWZ6V5UjzFlDp" data-title="Git 完整操作流程指南" class="article-share-link"><span class="fa fa-share">Share</span></a>
       
       
       
@@ -556,9 +663,9 @@
 
 
   
-    <article id="post-中转站搭建" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+    <article id="post-wget命令" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
   <div class="article-meta">
-    <a href="/2026/12/18/%E4%B8%AD%E8%BD%AC%E7%AB%99%E6%90%AD%E5%BB%BA/" class="article-date">
+    <a href="/2026/12/18/wget%E5%91%BD%E4%BB%A4/" class="article-date">
   <time class="dt-published" datetime="2026-12-18T03:33:58.000Z" itemprop="datePublished">2026-12-18</time>
 </a>
     
@@ -570,7 +677,7 @@
         
   
     <h1 itemprop="name">
-      <a class="p-name article-title" href="/2026/12/18/%E4%B8%AD%E8%BD%AC%E7%AB%99%E6%90%AD%E5%BB%BA/">codex个人中转站</a>
+      <a class="p-name article-title" href="/2026/12/18/wget%E5%91%BD%E4%BB%A4/">Linux wget获取网络文件</a>
     </h1>
   
 
@@ -578,32 +685,119 @@
     
     <div class="e-content article-entry" itemprop="articleBody">
       
-        <h1 id="搭建个人codex中转站"><a href="#搭建个人codex中转站" class="headerlink" title="搭建个人codex中转站"></a>搭建个人codex中转站</h1><p>为什么是Sub2API而不是其他 市面上的中转站方案主要三类： Cloudflare Workers反代（免费但只能转API Key，OAuth不行） One-API &#x2F; New API（功能全但配置复杂，得自己搞数据库）。Sub2API（专为OAuth订阅设计，开箱即用） Sub2API的核心优势是原生支持OAuth多账号管理 + 自动配额检测 + 账号宕机自动切换，正好击中”共享Team账号”这个场景。</p>
-<p>成本结构先理清，很多教程上来就让你买服务器，但其实要看你的场景： </p>
-<p>仅自用 → 用Cloudflare Workers，每天10万次请求免费够用，多人共享&#x2F;需要OAuth → 必须有服务器，最低配2C2G月付5美元起 </p>
-<p>域名 → 非必需，但没域名后面OAuth回调会很麻烦，建议直接上（<a target="_blank" rel="noopener" href="http://eu.org/">eu.org</a>免费域名就行）</p>
-<p>下面按”有服务器 + 需要OAuth”的完整路径走 </p>
-<p>Step 1: 服务器准备与SSH连接，拿到服务器后会给你SSH Key文件 + IP地址，</p>
-<p>把Key文件和IP一起扔给Cursor&#x2F;Claude： 帮我用这个SSH Key连接到[你的IP]，AI会直接帮你生成ssh命令并连接，省得自己折腾权限问题 </p>
-<p>Step 2: 一键部署Sub2API 连上服务器后，直接跑官方安装脚本：</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">curl <span class="attr">-sSL</span> [raw.githubusercontent.com/Wei-Shaw/sub2a…](https://raw.githubusercontent.com/Wei-Shaw/sub2api/main/deploy/install.sh) | <span class="built_in">sudo</span> bash</span><br></pre></td></tr></table></figure>
+        <p><strong>wget命令</strong></p>
+<p>wget命令用来从指定的URL下载文件。wget非常稳定，它在带宽很窄的情况下和不稳定的网络中有很强的适应性，如果由于网络的原因下载失败，wget会不断的尝试，直到整个文件下载完毕。如果是服务器打断下载过程，它会再次连到服务器上从停止的地方继续下载。这对从那些限定了链接时间的服务器上下载大文件非常有用。</p>
+<h3 id="语法"><a href="#语法" class="headerlink" title="语法"></a>语法</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">wget(选项)(参数)</span><br></pre></td></tr></table></figure>
 
-<p> 安装完会自动注册为系统服务，重启也不会挂，如果你有域名，继续让AI帮你： 帮我把Sub2API部署到 [yourdomain.com]，需要配置Nginx反代和SSL证书，同时把你的Cloudflare Global API Key + 邮箱一起发给AI，它会自动帮你搞定DNS解析和证书申请。</p>
-<p>Step 3: 绑定OpenAI OAuth账号（核心） 打开你的域名管理面板，进入”账号管理” → “添加OpenAI账号” → 选择OAuth 系统会生成一个授权链接，复制后在你本地浏览器打开（不是服务器上） 登录你的OpenAI账号完成授权，浏览器会跳转到 localhost:1455&#x2F;auth&#x2F;callback 这里90%的人会卡住——因为localhost是回调到你本地的，但Sub2API在服务器上。</p>
-<p><strong>解决方案</strong>：</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">在本地终端建SSH隧道 ssh -L 1455:localhost:1455 -i [你的Key] root@[服务器IP] </span><br></pre></td></tr></table></figure>
+<h3 id="选项"><a href="#选项" class="headerlink" title="选项"></a>选项</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br></pre></td><td class="code"><pre><span class="line">-a&lt;日志文件&gt;：在指定的日志文件中记录资料的执行过程；</span><br><span class="line">-A&lt;后缀名&gt;：指定要下载文件的后缀名，多个后缀名之间使用逗号进行分隔；</span><br><span class="line">-b：进行后台的方式运行wget；</span><br><span class="line">-B&lt;连接地址&gt;：设置参考的连接地址的基地地址；</span><br><span class="line">-c：继续执行上次终端的任务；</span><br><span class="line">-C&lt;标志&gt;：设置服务器数据块功能标志on为激活，off为关闭，默认值为on；</span><br><span class="line">-d：调试模式运行指令；</span><br><span class="line">-D&lt;域名列表&gt;：设置顺着的域名列表，域名之间用“，”分隔；</span><br><span class="line">-e&lt;指令&gt;：作为文件“.wgetrc”中的一部分执行指定的指令；</span><br><span class="line">-h：显示指令帮助信息；</span><br><span class="line">-i&lt;文件&gt;：从指定文件获取要下载的URL地址；</span><br><span class="line">-l&lt;目录列表&gt;：设置顺着的目录列表，多个目录用“，”分隔；</span><br><span class="line">-L：仅顺着关联的连接；</span><br><span class="line">-r：递归下载方式；</span><br><span class="line">-nc：文件存在时，下载文件不覆盖原有文件；</span><br><span class="line">-nv：下载时只显示更新和出错信息，不显示指令的详细执行过程；</span><br><span class="line">-q：不显示指令执行过程；</span><br><span class="line">-nh：不查询主机名称；</span><br><span class="line">-v：显示详细执行过程；</span><br><span class="line">-V：显示版本信息；</span><br><span class="line">--passive-ftp：使用被动模式PASV连接FTP服务器；</span><br><span class="line">--follow-ftp：从HTML文件中下载FTP连接文件。</span><br></pre></td></tr></table></figure>
 
-<p>然后用SwitchyOmega等工具把浏览器代理切到这个隧道，再打开授权链接，登录后回调就能被服务器接到了，授权成功后，面板会显示账号剩余配额，点”测试连接”确认能跑通 。</p>
-<p>Step 4: <strong>处理Cloudflare拦截（选做）</strong> ，测试时如果AI能调通但你本地调不通，大概率是Cloudflare把你的数据中心IP拉黑了，这时候需要住宅代理，暂时不做推荐。</p>
-<p>Step 5: 生成API Key分享给朋友，在Sub2API面板里创建新用户 → 生成API Key → 设置配额和有效期，把Key + Base URL（你的域名&#x2F;v1）打包发给朋友就行，推荐前端面板用Hermes Web UI，体验比原生OpenAI好。</p>
-<p>几个避坑提醒 服务器位置很重要 → 美国IP访问OpenAI最稳，亚太节点经常被限流。</p>
-<p>用Docker部署时别忘了持久化 → 数据挂载到 &#x2F;data 不然重启就没了。</p>
-<p>OAuth授权有效期 → Team账号一般30天要重新授权一次，到期前Sub2API会提醒，配额监控别关 → Sub2API能实时显示每个账号剩余量，快用完自动切下一个，整个流程跑通大概半小时，之后就可以把多个Team账号聚合在一个API Key下，再也不用手动切换了 Sub2API还支持Claude Code、Gemini CLI等其他订阅服务，都是同样的逻辑。</p>
+<h3 id="参数"><a href="#参数" class="headerlink" title="参数"></a>参数</h3><p>URL：下载指定的URL地址。</p>
+<h3 id="实例"><a href="#实例" class="headerlink" title="实例"></a>实例</h3><p><strong>使用wget下载单个文件</strong></p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">wget http://www.linuxde.net/testfile.zip</span><br></pre></td></tr></table></figure>
+
+<p>以下的例子是从网络下载一个文件并保存在当前目录，在下载的过程中会显示进度条，包含（下载完成百分比，已经下载的字节，当前下载速度，剩余下载时间）。</p>
+<p><strong>下载并以不同的文件名保存</strong></p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">wget -O wordpress.zip http://www.linuxde.net/download.aspx?id=1080</span><br></pre></td></tr></table></figure>
+
+<p>wget默认会以最后一个符合<code>/</code>的后面的字符来命令，对于动态链接的下载通常文件名会不正确。</p>
+<p>错误：下面的例子会下载一个文件并以名称<code>download.aspx?id=1080</code>保存:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">wget http://www.linuxde.net/download?id=1</span><br></pre></td></tr></table></figure>
+
+<p>即使下载的文件是zip格式，它仍然以<code>download.php?id=1080</code>命令。</p>
+<p>正确：为了解决这个问题，我们可以使用参数<code>-O</code>来指定一个文件名：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">wget -O wordpress.zip http://www.linuxde.net/download.aspx?id=1080</span><br></pre></td></tr></table></figure>
+
+<p><strong>wget限速下载</strong></p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">wget --limit-rate=300k http://www.linuxde.net/testfile.zip</span><br></pre></td></tr></table></figure>
+
+<p>当你执行wget的时候，它默认会占用全部可能的宽带下载。但是当你准备下载一个大文件，而你还需要下载其它文件时就有必要限速了。</p>
+<p><strong>使用wget断点续传</strong></p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">wget -c http://www.linuxde.net/testfile.zip</span><br></pre></td></tr></table></figure>
+
+<p>使用<code>wget -c</code>重新启动下载中断的文件，对于我们下载大文件时突然由于网络等原因中断非常有帮助，我们可以继续接着下载而不是重新下载一个文件。需要继续中断的下载时可以使用<code>-c</code>参数。</p>
+<p><strong>使用wget后台下载</strong></p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">wget -b http://www.linuxde.net/testfile.zip</span><br><span class="line"></span><br><span class="line">Continuing in background, pid 1840.</span><br><span class="line">Output will be written to `wget-log&#x27;.</span><br></pre></td></tr></table></figure>
+
+<p>对于下载非常大的文件的时候，我们可以使用参数<code>-b</code>进行后台下载，你可以使用以下命令来察看下载进度：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">tail -f wget-log</span><br></pre></td></tr></table></figure>
+
+<p><strong>伪装代理名称下载</strong></p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">wget --user-agent=&quot;Mozilla/5.0 (Windows; U; Windows NT 6.1; en-US) AppleWebKit/534.16 (KHTML, like Gecko) Chrome/10.0.648.204 Safari/534.16&quot; http://www.linuxde.net/testfile.zip</span><br></pre></td></tr></table></figure>
+
+<p>有些网站能通过根据判断代理名称不是浏览器而拒绝你的下载请求。不过你可以通过<code>--user-agent</code>参数伪装。</p>
+<p><strong>测试下载链接</strong></p>
+<p>当你打算进行定时下载，你应该在预定时间测试下载链接是否有效。我们可以增加<code>--spider</code>参数进行检查。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">wget --spider URL</span><br></pre></td></tr></table></figure>
+
+<p>如果下载链接正确，将会显示:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">Spider mode enabled. Check if remote file exists.</span><br><span class="line">HTTP request sent, awaiting response... 200 OK</span><br><span class="line">Length: unspecified [text/html]</span><br><span class="line">Remote file exists and could contain further links,</span><br><span class="line">but recursion is disabled -- not retrieving.</span><br></pre></td></tr></table></figure>
+
+<p>这保证了下载能在预定的时间进行，但当你给错了一个链接，将会显示如下错误:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">wget --spider url</span><br><span class="line">Spider mode enabled. Check if remote file exists.</span><br><span class="line">HTTP request sent, awaiting response... 404 Not Found</span><br><span class="line">Remote file does not exist -- broken link!!!</span><br></pre></td></tr></table></figure>
+
+<p>你可以在以下几种情况下使用<code>--spider</code>参数：</p>
+<ul>
+<li>定时下载之前进行检查</li>
+<li>间隔检测网站是否可用</li>
+<li>检查网站页面的死链接</li>
+</ul>
+<p><strong>增加重试次数</strong></p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">wget --tries=40 URL</span><br></pre></td></tr></table></figure>
+
+<p>如果网络有问题或下载一个大文件也有可能失败。wget默认重试20次连接下载文件。如果需要，你可以使用<code>--tries</code>增加重试次数。</p>
+<p><strong>下载多个文件</strong></p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">wget -i filelist.txt</span><br></pre></td></tr></table></figure>
+
+<p>首先，保存一份下载链接文件：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">cat &gt; filelist.txt</span><br><span class="line">url1</span><br><span class="line">url2</span><br><span class="line">url3</span><br><span class="line">url4</span><br></pre></td></tr></table></figure>
+
+<p>接着使用这个文件和参数<code>-i</code>下载。</p>
+<p><strong>镜像网站</strong></p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">wget --mirror -p --convert-links -P ./LOCAL URL</span><br></pre></td></tr></table></figure>
+
+<p>下载整个网站到本地。</p>
+<ul>
+<li><code>--miror</code>开户镜像下载。</li>
+<li><code>-p</code>下载所有为了 html 页面显示正常的文件。</li>
+<li><code>--convert-links</code>下载后，转换成本地的链接。</li>
+<li><code>-P ./LOCAL</code>保存所有文件和目录到本地指定目录。</li>
+</ul>
+<p><strong>过滤指定格式下载</strong></p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">wget --reject=gif ur</span><br></pre></td></tr></table></figure>
+
+<p>下载一个网站，但你不希望下载图片，可以使用这条命令。</p>
+<p><strong>把下载信息存入日志文件</strong></p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">wget -o download.log URL</span><br></pre></td></tr></table></figure>
+
+<p>不希望下载信息直接显示在终端而是在一个日志文件，可以使用。</p>
+<p><strong>限制总下载文件大小</strong></p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">wget -Q5m -i filelist.txt</span><br></pre></td></tr></table></figure>
+
+<p>当你想要下载的文件超过 5M 而退出下载，你可以使用。注意：这个参数对单个文件下载不起作用，只能递归下载时才有效。</p>
+<p><strong>下载指定格式文件</strong></p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">wget -r -A.pdf url</span><br></pre></td></tr></table></figure>
+
+<p>可以在以下情况使用该功能：</p>
+<ul>
+<li>下载一个网站的所有图片。</li>
+<li>下载一个网站的所有视频。</li>
+<li>下载一个网站的所有 PDF 文件。</li>
+</ul>
+<p><strong>FTP下载</strong></p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">wget ftp-url</span><br><span class="line">wget --ftp-user=USERNAME --ftp-password=PASSWORD url</span><br></pre></td></tr></table></figure>
+
+<p>可以使用 wget 来完成 ftp 链接的下载。</p>
+<p>使用 wget 匿名 ftp 下载：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">wget ftp-url</span><br></pre></td></tr></table></figure>
+
+<p>使用 wget 用户名和密码认证的 ftp 下载：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">wget --ftp-user=USERNAME --ftp-password=PASSWORD url</span><br></pre></td></tr></table></figure>
+
 
       
     </div>
     <footer class="article-footer">
-      <a data-url="http://example.com/2026/12/18/%E4%B8%AD%E8%BD%AC%E7%AB%99%E6%90%AD%E5%BB%BA/" data-id="cuidwUXuzK0osIKxnkH9zgwss" data-title="codex个人中转站" class="article-share-link"><span class="fa fa-share">Share</span></a>
+      <a data-url="http://example.com/2026/12/18/wget%E5%91%BD%E4%BB%A4/" data-id="cuidRGVXJSXgeTfegd_BmHwus" data-title="Linux wget获取网络文件" class="article-share-link"><span class="fa fa-share">Share</span></a>
       
       
       
@@ -615,9 +809,9 @@
 
 
   
-    <article id="post-idea" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+    <article id="post-深度学习中怎么把各种形式的矩阵变成传统你认识的矩阵" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
   <div class="article-meta">
-    <a href="/2026/12/18/idea/" class="article-date">
+    <a href="/2026/12/18/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0%E4%B8%AD%E6%80%8E%E4%B9%88%E6%8A%8A%E5%90%84%E7%A7%8D%E5%BD%A2%E5%BC%8F%E7%9A%84%E7%9F%A9%E9%98%B5%E5%8F%98%E6%88%90%E4%BC%A0%E7%BB%9F%E4%BD%A0%E8%AE%A4%E8%AF%86%E7%9A%84%E7%9F%A9%E9%98%B5/" class="article-date">
   <time class="dt-published" datetime="2026-12-18T03:33:58.000Z" itemprop="datePublished">2026-12-18</time>
 </a>
     
@@ -629,7 +823,7 @@
         
   
     <h1 itemprop="name">
-      <a class="p-name article-title" href="/2026/12/18/idea/">论文idea</a>
+      <a class="p-name article-title" href="/2026/12/18/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0%E4%B8%AD%E6%80%8E%E4%B9%88%E6%8A%8A%E5%90%84%E7%A7%8D%E5%BD%A2%E5%BC%8F%E7%9A%84%E7%9F%A9%E9%98%B5%E5%8F%98%E6%88%90%E4%BC%A0%E7%BB%9F%E4%BD%A0%E8%AE%A4%E8%AF%86%E7%9A%84%E7%9F%A9%E9%98%B5/">深度学习tensor</a>
     </h1>
   
 
@@ -637,14 +831,47 @@
     
     <div class="e-content article-entry" itemprop="articleBody">
       
-        <h2 id="MedCLIP-SAMv2"><a href="#MedCLIP-SAMv2" class="headerlink" title="MedCLIP-SAMv2:"></a>MedCLIP-SAMv2:</h2><p><img src="/2026/12/18/idea/image-20251022145411077.png" alt="image-20251022145411077"></p>
-<h2 id="TextSAM-EUS"><a href="#TextSAM-EUS" class="headerlink" title="TextSAM-EUS"></a>TextSAM-EUS</h2><p><img src="/2026/12/18/idea/image-20251022145454836.png" alt="image-20251022145454836"></p>
-<h2 id="EVF-SAM"><a href="#EVF-SAM" class="headerlink" title="EVF-SAM"></a>EVF-SAM</h2><p><img src="/2026/12/18/idea/image-20251022145556272.png" alt="image-20251022145556272"></p>
+        <h1 id="深度学习中矩阵"><a href="#深度学习中矩阵" class="headerlink" title="深度学习中矩阵"></a>深度学习中矩阵</h1><p><strong>1、一般我们认识的矩阵都是这种：</strong></p>
+<ul>
+<li><p>一维：$\begin{bmatrix}<br>0&amp;1&amp;1\<br>\end{bmatrix}$</p>
+</li>
+<li><p>二维：$\begin{bmatrix}<br>0&amp;1&amp;1\<br>1&amp;1&amp;0\<br>1&amp;0&amp;1\<br>\end{bmatrix}$</p>
+</li>
+<li><p>三维：$\begin{bmatrix}<br>0&amp;1&amp;1\<br>1&amp;1&amp;0\<br>1&amp;0&amp;1\<br>\end{bmatrix}$$…$$\begin{bmatrix}<br>0&amp;1&amp;1\<br>1&amp;1&amp;0\<br>1&amp;0&amp;1\<br>\end{bmatrix}$</p>
+</li>
+</ul>
+<p>三维就是多个二维的叠加，即多层二维矩阵，形成一个类似立方体那种，但是图片是个三维 [长，宽，三通道]，但显示的时候是合并颜色，就不是一个立方体那种感觉，但可以想象成透明立方体，然后颜色叠加。</p>
+<p><strong>2、但深度学习中我们常见的矩阵不是上面这么好看的形式，因为学过操作系统你应该知道，计算机中储存矩阵一般按数组来存，矩阵就是多维数组。</strong></p>
+<ul>
+<li><p>一维还和上面一样：</p>
+<p>$$\begin{bmatrix}<br>0&amp;1&amp;1\<br>\end{bmatrix}$$</p>
+</li>
+<li><p>二维：</p>
+<p>[[1, 2], [3, 4]]</p>
+</li>
+<li><p>三维：</p>
+<p>[[[1, 2], [3, 4]], [[4, 5], [6, 7]]]</p>
+</li>
+</ul>
+<p>到多维之后你有时很难想象这是什么样子的，导致我们很难理解。</p>
+<p>这时我就想写一个怎么把，下面这种数组形式，改为上面矩阵形式。</p>
+<h2 id="多维数组–-矩阵形式"><a href="#多维数组–-矩阵形式" class="headerlink" title="多维数组–&gt;矩阵形式"></a>多维数组–&gt;矩阵形式</h2><ol>
+<li><p>把多维数组从最外的中括号变大，</p>
+<p>[[1, 2], [3, 4]]，最外面一层中括号变大得到$\begin{bmatrix}<br>\ [1, 2], [3, 4]\\<br>\end{bmatrix}$</p>
+<p>[[[1, 2], [3, 4]], [[4, 5], [6, 7]]]，最外面一层中括号变大得到$\begin{bmatrix}\<br>[[1, 2], [3, 4]], [[4, 5], [6, 7]]\\<br>\end{bmatrix}$</p>
+</li>
+<li><p>对于二维数组已经只剩一层括号，就可以直接还原，一般矩阵我们按列存储，所以两个元素按列还原，并去掉中括号。$\begin{bmatrix}<br>1&amp;2\<br>3&amp;4\<br>\end{bmatrix}$</p>
+</li>
+<li><p>而对于三维数组，最外层括号变大后里面还有嵌套二维数组，内部二维数组的外层中括号变大<img src="/2026/12/18/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0%E4%B8%AD%E6%80%8E%E4%B9%88%E6%8A%8A%E5%90%84%E7%A7%8D%E5%BD%A2%E5%BC%8F%E7%9A%84%E7%9F%A9%E9%98%B5%E5%8F%98%E6%88%90%E4%BC%A0%E7%BB%9F%E4%BD%A0%E8%AE%A4%E8%AF%86%E7%9A%84%E7%9F%A9%E9%98%B5/image-20250723104657056.png" alt="image-20250723104657056"></p>
+<p>继续把里面的元素按列重派，去掉中括号得到<img src="/2026/12/18/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0%E4%B8%AD%E6%80%8E%E4%B9%88%E6%8A%8A%E5%90%84%E7%A7%8D%E5%BD%A2%E5%BC%8F%E7%9A%84%E7%9F%A9%E9%98%B5%E5%8F%98%E6%88%90%E4%BC%A0%E7%BB%9F%E4%BD%A0%E8%AE%A4%E8%AF%86%E7%9A%84%E7%9F%A9%E9%98%B5/image-20250723104900155.png" alt="image-20250723104900155"></p>
+<p>然后其实最外层括号就可以不要了，三维就是里面这两个二维数组的叠加：$\begin{bmatrix}<br>1&amp;2\<br>3&amp;4\<br>\end{bmatrix}$$\begin{bmatrix}<br>5&amp;6\<br>7&amp;8\<br>\end{bmatrix}$</p>
+</li>
+</ol>
 
       
     </div>
     <footer class="article-footer">
-      <a data-url="http://example.com/2026/12/18/idea/" data-id="cuidu32W5FH_Vw5Ps25qDIBtN" data-title="论文idea" class="article-share-link"><span class="fa fa-share">Share</span></a>
+      <a data-url="http://example.com/2026/12/18/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0%E4%B8%AD%E6%80%8E%E4%B9%88%E6%8A%8A%E5%90%84%E7%A7%8D%E5%BD%A2%E5%BC%8F%E7%9A%84%E7%9F%A9%E9%98%B5%E5%8F%98%E6%88%90%E4%BC%A0%E7%BB%9F%E4%BD%A0%E8%AE%A4%E8%AF%86%E7%9A%84%E7%9F%A9%E9%98%B5/" data-id="cuidkvQPrUN6EcdkrZFJjwuov" data-title="深度学习tensor" class="article-share-link"><span class="fa fa-share">Share</span></a>
       
       
       
@@ -775,81 +1002,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="http://example.com/2026/12/18/%E7%9F%A5%E8%AF%86%E8%92%B8%E9%A6%8F%E5%92%8C%E8%BF%81%E7%A7%BB%E5%AD%A6%E4%B9%A0/" data-id="cuidHrhVhhoARMojRDvJexHrJ" data-title="知识蒸馏与迁移学习" class="article-share-link"><span class="fa fa-share">Share</span></a>
-      
-      
-      
-    </footer>
-  </div>
-  
-</article>
-
-
-
-  
-    <article id="post-深度学习中怎么把各种形式的矩阵变成传统你认识的矩阵" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
-  <div class="article-meta">
-    <a href="/2026/12/18/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0%E4%B8%AD%E6%80%8E%E4%B9%88%E6%8A%8A%E5%90%84%E7%A7%8D%E5%BD%A2%E5%BC%8F%E7%9A%84%E7%9F%A9%E9%98%B5%E5%8F%98%E6%88%90%E4%BC%A0%E7%BB%9F%E4%BD%A0%E8%AE%A4%E8%AF%86%E7%9A%84%E7%9F%A9%E9%98%B5/" class="article-date">
-  <time class="dt-published" datetime="2026-12-18T03:33:58.000Z" itemprop="datePublished">2026-12-18</time>
-</a>
-    
-  </div>
-  <div class="article-inner">
-    
-    
-      <header class="article-header">
-        
-  
-    <h1 itemprop="name">
-      <a class="p-name article-title" href="/2026/12/18/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0%E4%B8%AD%E6%80%8E%E4%B9%88%E6%8A%8A%E5%90%84%E7%A7%8D%E5%BD%A2%E5%BC%8F%E7%9A%84%E7%9F%A9%E9%98%B5%E5%8F%98%E6%88%90%E4%BC%A0%E7%BB%9F%E4%BD%A0%E8%AE%A4%E8%AF%86%E7%9A%84%E7%9F%A9%E9%98%B5/">深度学习tensor</a>
-    </h1>
-  
-
-      </header>
-    
-    <div class="e-content article-entry" itemprop="articleBody">
-      
-        <h1 id="深度学习中矩阵"><a href="#深度学习中矩阵" class="headerlink" title="深度学习中矩阵"></a>深度学习中矩阵</h1><p><strong>1、一般我们认识的矩阵都是这种：</strong></p>
-<ul>
-<li><p>一维：$\begin{bmatrix}<br>0&amp;1&amp;1\<br>\end{bmatrix}$</p>
-</li>
-<li><p>二维：$\begin{bmatrix}<br>0&amp;1&amp;1\<br>1&amp;1&amp;0\<br>1&amp;0&amp;1\<br>\end{bmatrix}$</p>
-</li>
-<li><p>三维：$\begin{bmatrix}<br>0&amp;1&amp;1\<br>1&amp;1&amp;0\<br>1&amp;0&amp;1\<br>\end{bmatrix}$$…$$\begin{bmatrix}<br>0&amp;1&amp;1\<br>1&amp;1&amp;0\<br>1&amp;0&amp;1\<br>\end{bmatrix}$</p>
-</li>
-</ul>
-<p>三维就是多个二维的叠加，即多层二维矩阵，形成一个类似立方体那种，但是图片是个三维 [长，宽，三通道]，但显示的时候是合并颜色，就不是一个立方体那种感觉，但可以想象成透明立方体，然后颜色叠加。</p>
-<p><strong>2、但深度学习中我们常见的矩阵不是上面这么好看的形式，因为学过操作系统你应该知道，计算机中储存矩阵一般按数组来存，矩阵就是多维数组。</strong></p>
-<ul>
-<li><p>一维还和上面一样：</p>
-<p>$$\begin{bmatrix}<br>0&amp;1&amp;1\<br>\end{bmatrix}$$</p>
-</li>
-<li><p>二维：</p>
-<p>[[1, 2], [3, 4]]</p>
-</li>
-<li><p>三维：</p>
-<p>[[[1, 2], [3, 4]], [[4, 5], [6, 7]]]</p>
-</li>
-</ul>
-<p>到多维之后你有时很难想象这是什么样子的，导致我们很难理解。</p>
-<p>这时我就想写一个怎么把，下面这种数组形式，改为上面矩阵形式。</p>
-<h2 id="多维数组–-矩阵形式"><a href="#多维数组–-矩阵形式" class="headerlink" title="多维数组–&gt;矩阵形式"></a>多维数组–&gt;矩阵形式</h2><ol>
-<li><p>把多维数组从最外的中括号变大，</p>
-<p>[[1, 2], [3, 4]]，最外面一层中括号变大得到$\begin{bmatrix}<br>\ [1, 2], [3, 4]\\<br>\end{bmatrix}$</p>
-<p>[[[1, 2], [3, 4]], [[4, 5], [6, 7]]]，最外面一层中括号变大得到$\begin{bmatrix}\<br>[[1, 2], [3, 4]], [[4, 5], [6, 7]]\\<br>\end{bmatrix}$</p>
-</li>
-<li><p>对于二维数组已经只剩一层括号，就可以直接还原，一般矩阵我们按列存储，所以两个元素按列还原，并去掉中括号。$\begin{bmatrix}<br>1&amp;2\<br>3&amp;4\<br>\end{bmatrix}$</p>
-</li>
-<li><p>而对于三维数组，最外层括号变大后里面还有嵌套二维数组，内部二维数组的外层中括号变大<img src="/2026/12/18/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0%E4%B8%AD%E6%80%8E%E4%B9%88%E6%8A%8A%E5%90%84%E7%A7%8D%E5%BD%A2%E5%BC%8F%E7%9A%84%E7%9F%A9%E9%98%B5%E5%8F%98%E6%88%90%E4%BC%A0%E7%BB%9F%E4%BD%A0%E8%AE%A4%E8%AF%86%E7%9A%84%E7%9F%A9%E9%98%B5/image-20250723104657056.png" alt="image-20250723104657056"></p>
-<p>继续把里面的元素按列重派，去掉中括号得到<img src="/2026/12/18/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0%E4%B8%AD%E6%80%8E%E4%B9%88%E6%8A%8A%E5%90%84%E7%A7%8D%E5%BD%A2%E5%BC%8F%E7%9A%84%E7%9F%A9%E9%98%B5%E5%8F%98%E6%88%90%E4%BC%A0%E7%BB%9F%E4%BD%A0%E8%AE%A4%E8%AF%86%E7%9A%84%E7%9F%A9%E9%98%B5/image-20250723104900155.png" alt="image-20250723104900155"></p>
-<p>然后其实最外层括号就可以不要了，三维就是里面这两个二维数组的叠加：$\begin{bmatrix}<br>1&amp;2\<br>3&amp;4\<br>\end{bmatrix}$$\begin{bmatrix}<br>5&amp;6\<br>7&amp;8\<br>\end{bmatrix}$</p>
-</li>
-</ol>
-
-      
-    </div>
-    <footer class="article-footer">
-      <a data-url="http://example.com/2026/12/18/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0%E4%B8%AD%E6%80%8E%E4%B9%88%E6%8A%8A%E5%90%84%E7%A7%8D%E5%BD%A2%E5%BC%8F%E7%9A%84%E7%9F%A9%E9%98%B5%E5%8F%98%E6%88%90%E4%BC%A0%E7%BB%9F%E4%BD%A0%E8%AE%A4%E8%AF%86%E7%9A%84%E7%9F%A9%E9%98%B5/" data-id="cuidajhHTn9WECc3g2TqsZlGH" data-title="深度学习tensor" class="article-share-link"><span class="fa fa-share">Share</span></a>
+      <a data-url="http://example.com/2026/12/18/%E7%9F%A5%E8%AF%86%E8%92%B8%E9%A6%8F%E5%92%8C%E8%BF%81%E7%A7%BB%E5%AD%A6%E4%B9%A0/" data-id="cuidAgvj0zRdBzQm7xqqy80qM" data-title="知识蒸馏与迁移学习" class="article-share-link"><span class="fa fa-share">Share</span></a>
       
       
       
@@ -890,52 +1043,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="http://example.com/2026/12/18/%E5%8C%85%E7%B4%A2%E5%BC%95/" data-id="cuidhtC_rpfZ-Fnx2wWTZCxLg" data-title="python包索引" class="article-share-link"><span class="fa fa-share">Share</span></a>
-      
-      
-      
-    </footer>
-  </div>
-  
-</article>
-
-
-
-  
-    <article id="post-scp" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
-  <div class="article-meta">
-    <a href="/2026/12/18/scp/" class="article-date">
-  <time class="dt-published" datetime="2026-12-18T03:33:58.000Z" itemprop="datePublished">2026-12-18</time>
-</a>
-    
-  </div>
-  <div class="article-inner">
-    
-    
-      <header class="article-header">
-        
-  
-    <h1 itemprop="name">
-      <a class="p-name article-title" href="/2026/12/18/scp/">SCP远程传输文件</a>
-    </h1>
-  
-
-      </header>
-    
-    <div class="e-content article-entry" itemprop="articleBody">
-      
-        <h2 id="通过ssh远程传输文件：SCP"><a href="#通过ssh远程传输文件：SCP" class="headerlink" title="通过ssh远程传输文件：SCP"></a>通过ssh远程传输文件：SCP</h2><p>scp是通过ssh连接，复制文件或文件夹到远程地址</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">scp <span class="attr">-P</span> 3028 <span class="attr">-r</span> /data/weights/swin/ mingfanqiu@222.204.17.63:/data/weights/swin</span><br></pre></td></tr></table></figure>
-
-<p>-P 端口号：指定远程主机ssh连接的端口</p>
-<p>-r ：传输的是目录文件</p>
-<p>&#x2F;data&#x2F;weights&#x2F;swin&#x2F; 本地需要传输的文件或目录</p>
-<p>用户名@远程主机IP:path，path是需要放入远程主机的什么位置</p>
-
-      
-    </div>
-    <footer class="article-footer">
-      <a data-url="http://example.com/2026/12/18/scp/" data-id="cuidyLEK3QTBcM7CSdjleMbPs" data-title="SCP远程传输文件" class="article-share-link"><span class="fa fa-share">Share</span></a>
+      <a data-url="http://example.com/2026/12/18/%E5%8C%85%E7%B4%A2%E5%BC%95/" data-id="cuidZFrTYKCCan4eVimu6NR1z" data-title="python包索引" class="article-share-link"><span class="fa fa-share">Share</span></a>
       
       
       
@@ -948,11 +1056,6 @@
 
   
 
-
-  <nav id="page-nav">
-    
-    <span class="page-number current">1</span><a class="page-number" href="/page/2/">2</a><a class="extend next" rel="next" href="/page/2/">Next &raquo;</a>
-  </nav>
 
 </section>
         
@@ -983,7 +1086,7 @@
       <ul>
         
           <li>
-            <a href="/2026/12/18/%E6%B5%8B%E8%AF%95%E6%96%87%E7%AB%A0/">测试文章~</a>
+            <a href="/2026/12/18/idea/">论文idea</a>
           </li>
         
           <li>
@@ -991,15 +1094,15 @@
           </li>
         
           <li>
-            <a href="/2026/12/18/cloudflared_tunnel%E9%85%8D%E7%BD%AE/">Cloudflare Tunnel Deploy</a>
-          </li>
-        
-          <li>
-            <a href="/2026/12/18/git%E6%93%8D%E4%BD%9C/">Git 完整操作流程指南</a>
+            <a href="/2026/12/18/scp/">SCP远程传输文件</a>
           </li>
         
           <li>
             <a href="/2026/12/18/%E4%B8%AD%E8%BD%AC%E7%AB%99%E6%90%AD%E5%BB%BA/">codex个人中转站</a>
+          </li>
+        
+          <li>
+            <a href="/2026/12/18/cloudflared_tunnel%E9%85%8D%E7%BD%AE/">Cloudflare Tunnel Deploy</a>
           </li>
         
       </ul>
